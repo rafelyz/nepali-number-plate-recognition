@@ -1,0 +1,11 @@
+# Python environment and caches
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Raw Kaggle dataset (26k images) - notebook 01 downloads it again automatically
+data/kaggle_cache/
+
+# Editor settings
+.vscode/

@@ -3,6 +3,8 @@
 Reads the text of a Nepali vehicle number plate from a cropped, front-on photo, e.g. `बा२च ४५६७`.
 Four models are compared, and a web page lets you try them side by side (see the last section).
 
+**Data:** the single characters come from the Kaggle dataset of Inspiring Lab (CC BY-NC 4.0). The real plates were cut out by us from the Kaggle vehicle-photo datasets of **ishworsubedii** and **nishapokharel**, and every real plate was labelled by hand by the author, because neither dataset contains the plate text. Details and links: [Data sources and labels](#data-sources-and-labels).
+
 | # | Model | What it reads | Needs the segmenter |
 |---|---|---|---|
 | 1 | **KNN** (PCA + nearest neighbour) | one character at a time | yes |
@@ -68,7 +70,7 @@ Run-to-run changes of about 3 to 4 plates are normal. The 87.2 % is a fair estim
 | `plate_metrics.py`, `plate_real_eval.py`, `make_cv_report.py` | precision / recall / F1 and confusion matrices, real-plate evaluation, review page |
 | `app.py`, `webapp/`, `run_app.sh`, `run_app.bat`, `start_app.command` | the web page |
 | `models/` | final models (`crnn.pt`, `cnnplate_ft.pt`, `knn_plate.joblib`, `svm_plate.joblib`), the pre-trained starting points (`crnnv6.pt`, `cnnplate.pt`) and the models used by notebook 06 (`knn.joblib`, `svm.joblib`) |
-| `data/real_labeled*/` | the 164 real plates (72 + 62 + 30), labelled by hand by the author, with `labels.csv` |
+| `data/real_labeled*/` | the 164 real plates (72 + 62 + 30), cut from the ishworsubedii and nishapokharel Kaggle datasets and labelled by hand by the author, with `labels.csv` |
 | `reports/results/`, `reports/figures/` | result files (JSON) and figures made by the notebooks |
 | `archive/` | older versions, scripts and results kept for reference; nothing here is needed to run the project |
 

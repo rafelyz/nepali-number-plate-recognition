@@ -69,7 +69,6 @@ Run-to-run changes of about 3 to 4 plates are normal. The 87.2 % is a fair estim
 | `app.py`, `webapp/`, `run_app.sh`, `run_app.bat`, `start_app.command` | the web page |
 | `models/` | final models (`crnn.pt`, `cnnplate_ft.pt`, `knn_plate.joblib`, `svm_plate.joblib`), the pre-trained starting points (`crnnv6.pt`, `cnnplate.pt`) and the models used by notebook 06 (`knn.joblib`, `svm.joblib`) |
 | `data/real_labeled*/` | the 164 real plates (72 + 62 + 30), labelled by hand by the author, with `labels.csv` |
-| `data/plates_real/` | the first 23 real plates, with their own `labels.csv`. 21 of them are also in the 164 above (same plates, re-saved), so they are **not** a held-out test for the CRNN and the whole-plate CNN; only notebook 06 reads this folder |
 | `reports/results/`, `reports/figures/` | result files (JSON) and figures made by the notebooks |
 | `archive/` | older versions, scripts and results kept for reference; nothing here is needed to run the project |
 
@@ -117,14 +116,14 @@ by Inspiring Lab, licensed **CC BY-NC 4.0** (attribution, non-commercial use onl
 | Synthetic plates | made by us (`plate_synth.py`) from the single characters above | |
 
 **The real plates were labelled personally, by hand, by the author (working alone).** Neither real-plate dataset contains the text of the plates (one has only boxes, the other only photos), so none of the 164 labels was copied from a dataset; every one was typed and checked by the author, one plate at a time:
-a draft reading by an early version of our own CRNN was shown on a review page and every plate was checked and corrected by the author; plates that could not be read, or were mislabelled, were dropped (22 of them are kept in `data/plates_deleted/`).
+a draft reading by an early version of our own CRNN was shown on a review page and every plate was checked and corrected by the author; plates that could not be read, or were mislabelled, were dropped (22 of them were removed; they are not part of this repository).
 Because the drafts came from our own model, a plate the model already read correctly may have been confirmed as it was; this can make the model look slightly better than it is.
 
-The licences of the two real-plate datasets have **not been checked**. Check them before sharing the plate photos (they are in `data/real_labeled*`, `data/plates_real` and `data/plates_deleted`) outside the project, and credit the datasets.
+The licences of the two real-plate datasets have **not been checked**. Check them before sharing the plate photos (they are in `data/real_labeled*`) outside the project, and credit the datasets.
 
 ## Real plate photos
 
-Put cropped plate photos in `data/plates_real/` with a `labels.csv`:
+Notebook 06 reads real plates from `data/plates_real/`, which is not in the repository. To use it, create that folder with your own cropped plate photos and a `labels.csv`:
 
 ```
 filename,text

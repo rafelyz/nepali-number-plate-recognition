@@ -31,3 +31,9 @@ data/processed/crnn_valv6_large.npz
 
 # macOS
 .DS_Store
+
+# Real plates other than the 164 labelled ones (kept on the author's computer only)
+data/plates_deleted/
+data/plates_unused/
+data/plates_real/
+reports/figures/plates_real_selection.jpg

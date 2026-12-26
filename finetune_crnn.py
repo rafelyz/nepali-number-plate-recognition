@@ -1,9 +1,9 @@
-"""Cross-validated fine-tuning of CRNN v4 on the hand-labelled REAL plates (data/real_labeled).
+"""Cross-validated fine-tuning of the CRNN (base model v6) on the 164 hand-labelled REAL plates (data/real_labeled, real_labeled2, real_labeled3).
 
 Plates are grouped by look-alike (same physical plate / vehicle, SIFT + homography) and split into K folds; for each fold
 the model is fine-tuned on the other folds and scored on the held-out one, so every plate is scored by a model that never
-saw it or a look-alike. Each batch mixes real plates (augmented) with synthetic v4 plates so the model keeps what it knew.
-Recipe fixed in advance: STEPS=1000, lr 3e-4 -> cosine -> 3e-5, 50/50 real/synthetic batches, K=4.
+saw it or a look-alike. Each batch mixes real plates (augmented) with synthetic plates so the model keeps what it knew.
+Recipe fixed in advance: STEPS=1000, lr 3e-4 -> cosine -> 3e-5, 50/50 real/synthetic batches, K=5.
 
 usage: python finetune_crnn.py cv        # cross-validation report
        python finetune_crnn.py final     # fine-tune on ALL real plates -> models/crnn_ft_{BASE}.pt (no clean test left afterwards)

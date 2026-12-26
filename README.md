@@ -69,7 +69,7 @@ Run-to-run changes of about 3 to 4 plates are normal. The 87.2 % is a fair estim
 | `app.py`, `webapp/`, `run_app.sh`, `run_app.bat`, `start_app.command` | the web page |
 | `models/` | final models (`crnn.pt`, `cnnplate_ft.pt`, `knn_plate.joblib`, `svm_plate.joblib`), the pre-trained starting points (`crnnv6.pt`, `cnnplate.pt`) and the models used by notebook 06 (`knn.joblib`, `svm.joblib`) |
 | `data/real_labeled*/` | the 164 labelled real plates (72 + 62 + 30), with `labels.csv` |
-| `data/plates_real/` | 23 other real plates, kept for the final evaluation only (never used for training or tuning) |
+| `data/plates_real/` | the first 23 real plates, with their own `labels.csv`. 21 of them are also in the 164 above (same plates, re-saved), so they are **not** a held-out test for the CRNN and the whole-plate CNN; only notebook 06 reads this folder |
 | `reports/results/`, `reports/figures/` | result files (JSON) and figures made by the notebooks |
 | `archive/` | older versions, scripts and results kept for reference; nothing here is needed to run the project |
 
@@ -85,7 +85,19 @@ py -m venv .venv
 
 Open a notebook in VS Code and choose the kernel **Python (MLDS Final .venv)**.
 
-`data/processed/` (the cleaned 70/30 split) and `models/` are included, so notebooks 02 to 05 run straight away.
+The cleaned 70/30 character split (`data/processed/`), the 164 labelled real plates and these models are in the repository: `crnn.pt`, `crnnv6.pt`, `cnnplate.pt`, `cnnplate_ft.pt`, `knn_plate.joblib`, `knn.joblib`.
+Some large files are **not** in the repository (GitHub does not accept files over 100 MB). Create them once before you use the notebooks that need them:
+
+| Missing file | Needed by | How to create it |
+|---|---|---|
+| `models/svm_plate.joblib`, `models/svm.joblib` (371 MB, 126 MB) | `03_svm.ipynb` (section 9), `06_plate_reader.ipynb`, the web page | first run `python make_train_extra.py`, then run notebook 03 from the top (the grid search takes about 25 minutes) |
+| `data/processed/train_extra.npz` | `03_svm.ipynb` | `python make_train_extra.py` |
+| `data/processed/crnn_trainv6.npz`, `crnn_valv6.npz` (1.3 GB, 26 MB) | `04_crnn_ctc.ipynb` | `python crnn_data.py 100000 v6` |
+| `data/processed/crnn_valv6_large.npz` (552 MB) | `04_crnn_ctc.ipynb`, `05_cnn_plate.ipynb` | `python make_val_large.py` |
+
+Notebook 02 (KNN) and the CRNN and CNN predictions need none of these. The web page (`app.py`) needs `svm_plate.joblib`, so create it first.
+The synthetic plates are made with fixed random seeds, so they are recreated the same way, but tiny differences between computers are possible.
+
 The raw images are not in the repo. Running notebook 01 downloads them automatically into `data/kaggle_cache/` (no Kaggle account needed).
 
 > **Note:** scikit-learn is pinned to 1.9.1 because Windows Smart App Control blocks a DLL in 1.10.0.

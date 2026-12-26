@@ -1,11 +1,11 @@
-"""Build the EXTRA training data shared by all four plate-reading models.
+"""Build the EXTRA training data for the plate-ready KNN and SVM (the CRNN and the whole-plate CNN use synthetic plates, not these crops).
 
 kind 0 : augmented copies of the 70 % training characters (shift, zoom, rotate, blur, brightness)
 kind 1 : character crops cut out by the plate pipeline (seg_v2.segment_plate_v4) from synthetic
          plates built from TRAINING characters only (labels are exact)
 
 Saved to data/processed/train_extra.npz. Validation characters are never used.
-Same seed and code as train_v4.py, so it reproduces the data behind models/knn_v4.joblib.
+Same seed and code as train_v4.py, so it reproduces the data behind models/knn_plate.joblib.
 """
 import sys, time, cv2, numpy as np
 import plate_utils as pu, plate_synth as ps, seg_v2

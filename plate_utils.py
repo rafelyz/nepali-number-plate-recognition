@@ -65,7 +65,7 @@ def standardize_per_image(X):
 
 
 def load_train_extra():
-    """Extra training data shared by the plate-reading models (built by make_train_extra.py).
+    """Extra training data for the plate-ready KNN and SVM (built by make_train_extra.py).
 
     Returns (X uint8 [N, 32, 32], y int [N]): augmented copies of the training characters
     plus crops cut from synthetic plates. Built from the TRAINING split only.

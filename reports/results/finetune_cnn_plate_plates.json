@@ -1,0 +1,1478 @@
+[
+ {
+  "file": "nisha_003.jpg",
+  "dir": "real_labeled",
+  "label": "बा१९च७७०६",
+  "baseline": "बा१९च७७०६",
+  "cv_reading": "बा१९च७७०६",
+  "fold": 0,
+  "correct": true
+ },
+ {
+  "file": "nisha_004.jpg",
+  "dir": "real_labeled",
+  "label": "ना५५प २६८६",
+  "baseline": "ना५५प २६८६",
+  "cv_reading": "ना५५प २६८६",
+  "fold": 2,
+  "correct": true
+ },
+ {
+  "file": "nisha_007.jpg",
+  "dir": "real_labeled",
+  "label": "ना१क ७१५८",
+  "baseline": "ना१क ७१५८",
+  "cv_reading": "ना१क ७१५८",
+  "fold": 2,
+  "correct": true
+ },
+ {
+  "file": "nisha_010.jpg",
+  "dir": "real_labeled",
+  "label": "ना२७प ६२२९",
+  "baseline": "ना२७प ६२९९",
+  "cv_reading": "ना२७प ६२२९",
+  "fold": 4,
+  "correct": true
+ },
+ {
+  "file": "nisha_012.jpg",
+  "dir": "real_labeled",
+  "label": "ना५१प ४९७५",
+  "baseline": "ना५१प ४९७५",
+  "cv_reading": "ना५१प ४९७५",
+  "fold": 0,
+  "correct": true
+ },
+ {
+  "file": "nisha_013.jpg",
+  "dir": "real_labeled",
+  "label": "को३४प ७१२१",
+  "baseline": "को३४प ७१२१",
+  "cv_reading": "को३४प ७१२१",
+  "fold": 4,
+  "correct": true
+ },
+ {
+  "file": "nisha_016.jpg",
+  "dir": "real_labeled",
+  "label": "ना६५प ७३७४",
+  "baseline": "ना६५प ७३७४",
+  "cv_reading": "ना६५प ७३७४",
+  "fold": 2,
+  "correct": true
+ },
+ {
+  "file": "nisha_020.jpg",
+  "dir": "real_labeled",
+  "label": "बा१९च २२८८",
+  "baseline": "बा१९च २२८८",
+  "cv_reading": "बा१९च २२८८",
+  "fold": 4,
+  "correct": true
+ },
+ {
+  "file": "nisha_025.jpg",
+  "dir": "real_labeled",
+  "label": "ना२६प २२९६",
+  "baseline": "ना२६प २२९६",
+  "cv_reading": "ना२६प २२९६",
+  "fold": 1,
+  "correct": true
+ },
+ {
+  "file": "nisha_026.jpg",
+  "dir": "real_labeled",
+  "label": "ना१६प ४८५१",
+  "baseline": "ना१६प ४८५१",
+  "cv_reading": "ना१६प ४८५१",
+  "fold": 2,
+  "correct": true
+ },
+ {
+  "file": "nisha_030.jpg",
+  "dir": "real_labeled",
+  "label": "ना२८प ८४५८",
+  "baseline": "ना२८प ८४५८",
+  "cv_reading": "ना२८प ८४५८",
+  "fold": 3,
+  "correct": true
+ },
+ {
+  "file": "nisha_031.jpg",
+  "dir": "real_labeled",
+  "label": "लु३६प २२९५",
+  "baseline": "लु३६प २२९५",
+  "cv_reading": "लु३६प २२९५",
+  "fold": 1,
+  "correct": true
+ },
+ {
+  "file": "nisha_033.jpg",
+  "dir": "real_labeled",
+  "label": "ना४१प ५५०",
+  "baseline": "ना४१प ५५०",
+  "cv_reading": "ना४१प ५५०",
+  "fold": 2,
+  "correct": true
+ },
+ {
+  "file": "nisha_034.jpg",
+  "dir": "real_labeled",
+  "label": "ना५७प ६५६७",
+  "baseline": "ना५७प ६५६७",
+  "cv_reading": "ना५७प ६५६७",
+  "fold": 0,
+  "correct": true
+ },
+ {
+  "file": "nisha_036.jpg",
+  "dir": "real_labeled",
+  "label": "ना६५प ४१४२",
+  "baseline": "ना६५प ४१४२",
+  "cv_reading": "ना६५प ४१४२",
+  "fold": 1,
+  "correct": true
+ },
+ {
+  "file": "nisha_037.jpg",
+  "dir": "real_labeled",
+  "label": "ना४३प ७५१२",
+  "baseline": "ना७३प ७५२२",
+  "cv_reading": "बा४३प ७५१२",
+  "fold": 2,
+  "correct": false
+ },
+ {
+  "file": "nisha_040.jpg",
+  "dir": "real_labeled",
+  "label": "लु३प ५६७०",
+  "baseline": "लु३३प ५७३३",
+  "cv_reading": "लु३प ५६७५",
+  "fold": 1,
+  "correct": false
+ },
+ {
+  "file": "nisha_041.jpg",
+  "dir": "real_labeled",
+  "label": "ना२क ३२७",
+  "baseline": "ना२२ ३२२७",
+  "cv_reading": "ना२क ३२२",
+  "fold": 4,
+  "correct": false
+ },
+ {
+  "file": "nisha_042.jpg",
+  "dir": "real_labeled",
+  "label": "बा८८प ९९२६",
+  "baseline": "बा८८प ९९२६",
+  "cv_reading": "बा८८प ९९२६",
+  "fold": 0,
+  "correct": true
+ },
+ {
+  "file": "nisha_045.jpg",
+  "dir": "real_labeled",
+  "label": "ग११प ३५१६",
+  "baseline": "ग११प ३५१६",
+  "cv_reading": "ग११प ३५१६",
+  "fold": 1,
+  "correct": true
+ },
+ {
+  "file": "nisha_047.jpg",
+  "dir": "real_labeled",
+  "label": "य२प १९२३",
+  "baseline": "बा२प १२३३",
+  "cv_reading": "ग२प ११२३",
+  "fold": 2,
+  "correct": false
+ },
+ {
+  "file": "nisha_052.jpg",
+  "dir": "real_labeled",
+  "label": "ग१२प २८६२",
+  "baseline": "ना१२प २८६२",
+  "cv_reading": "ग१२प २८६२",
+  "fold": 1,
+  "correct": true
+ },
+ {
+  "file": "nisha_053.jpg",
+  "dir": "real_labeled",
+  "label": "ग२१प ९८१९",
+  "baseline": "ग२१प ९८१९",
+  "cv_reading": "ग२१प ९८१९",
+  "fold": 1,
+  "correct": true
+ },
+ {
+  "file": "nisha_059.jpg",
+  "dir": "real_labeled",
+  "label": "ना५७प २९३४",
+  "baseline": "ना५७प २९३४",
+  "cv_reading": "ना५७प २९३४",
+  "fold": 3,
+  "correct": true
+ },
+ {
+  "file": "nisha_061.jpg",
+  "dir": "real_labeled",
+  "label": "ना५७प २६९०",
+  "baseline": "ना५७प २६९०",
+  "cv_reading": "ना५७प २६९०",
+  "fold": 2,
+  "correct": true
+ },
+ {
+  "file": "nisha_064.jpg",
+  "dir": "real_labeled",
+  "label": "बा८८प १०५४",
+  "baseline": "बा८८प १०५४",
+  "cv_reading": "बा८८प १०५४",
+  "fold": 4,
+  "correct": true
+ },
+ {
+  "file": "nisha_067.jpg",
+  "dir": "real_labeled",
+  "label": "ना६१प ७८८५",
+  "baseline": "ना११च ७८८५",
+  "cv_reading": "ना१८प ७८८५",
+  "fold": 0,
+  "correct": false
+ },
+ {
+  "file": "nisha_069.jpg",
+  "dir": "real_labeled",
+  "label": "बा३प ६२७५",
+  "baseline": "बा३प ६२७५",
+  "cv_reading": "बा३प ६२७५",
+  "fold": 4,
+  "correct": true
+ },
+ {
+  "file": "nisha_070.jpg",
+  "dir": "real_labeled",
+  "label": "ना३०प ४५००",
+  "baseline": "ना७प ४५००",
+  "cv_reading": "ना३०प ५५०",
+  "fold": 4,
+  "correct": false
+ },
+ {
+  "file": "nisha_075.jpg",
+  "dir": "real_labeled",
+  "label": "ना५७प १२७२",
+  "baseline": "ना२७प १२७२",
+  "cv_reading": "ना५७प १२७२",
+  "fold": 1,
+  "correct": true
+ },
+ {
+  "file": "nisha_080.jpg",
+  "dir": "real_labeled",
+  "label": "बा६७प ९९२७",
+  "baseline": "बा६७प ९९२७",
+  "cv_reading": "बा६७प ९९२७",
+  "fold": 0,
+  "correct": true
+ },
+ {
+  "file": "nisha_085.jpg",
+  "dir": "real_labeled",
+  "label": "ना१३प ९६९१",
+  "baseline": "ना५३प ९६९१",
+  "cv_reading": "ना५३प ९६९१",
+  "fold": 1,
+  "correct": false
+ },
+ {
+  "file": "nisha_088.jpg",
+  "dir": "real_labeled",
+  "label": "ना१९प ४९००",
+  "baseline": "ना१९प ४९००",
+  "cv_reading": "ना१९प ४९००",
+  "fold": 2,
+  "correct": true
+ },
+ {
+  "file": "nisha_095.jpg",
+  "dir": "real_labeled",
+  "label": "बा९५प ३२१४",
+  "baseline": "बा९५प ३२१४",
+  "cv_reading": "बा९५प ३२१४",
+  "fold": 3,
+  "correct": true
+ },
+ {
+  "file": "nisha_100.jpg",
+  "dir": "real_labeled",
+  "label": "ना५४प २५७८",
+  "baseline": "ना५४प २५७८",
+  "cv_reading": "ना५४प २५७८",
+  "fold": 4,
+  "correct": true
+ },
+ {
+  "file": "plate_002.jpg",
+  "dir": "real_labeled",
+  "label": "बा५ख१३९५",
+  "baseline": "बा५ख१३९५",
+  "cv_reading": "बा५ख१३९५",
+  "fold": 4,
+  "correct": true
+ },
+ {
+  "file": "plate_006.jpg",
+  "dir": "real_labeled",
+  "label": "बा६४प ७०६२",
+  "baseline": "बा६४प ७०६२",
+  "cv_reading": "बा६४प ७०६२",
+  "fold": 0,
+  "correct": true
+ },
+ {
+  "file": "plate_008.jpg",
+  "dir": "real_labeled",
+  "label": "बा५ख१५४३",
+  "baseline": "बा५ख१५५४",
+  "cv_reading": "बा५ख१५४४",
+  "fold": 3,
+  "correct": false
+ },
+ {
+  "file": "plate_009.jpg",
+  "dir": "real_labeled",
+  "label": "बा२ज ४९५३",
+  "baseline": "बा२ज ४९५३",
+  "cv_reading": "बा२ज ४९५३",
+  "fold": 1,
+  "correct": true
+ },
+ {
+  "file": "plate_010.jpg",
+  "dir": "real_labeled",
+  "label": "बा४ख१५३७",
+  "baseline": "बा४ख१५३७",
+  "cv_reading": "बा४ख१५३७",
+  "fold": 4,
+  "correct": true
+ },
+ {
+  "file": "plate_012.jpg",
+  "dir": "real_labeled",
+  "label": "बा५८प २९९१",
+  "baseline": "बा५८प २९९१",
+  "cv_reading": "बा५८प २९९१",
+  "fold": 2,
+  "correct": true
+ },
+ {
+  "file": "plate_013.jpg",
+  "dir": "real_labeled",
+  "label": "बा१८च३४५९",
+  "baseline": "बा१च३३५५९",
+  "cv_reading": "बा१च३४५५९",
+  "fold": 3,
+  "correct": false
+ },
+ {
+  "file": "plate_014.jpg",
+  "dir": "real_labeled",
+  "label": "बा१९च ७४९८",
+  "baseline": "बा१९च ७४९८",
+  "cv_reading": "बा१९च ७४९८",
+  "fold": 4,
+  "correct": true
+ },
+ {
+  "file": "plate_015.jpg",
+  "dir": "real_labeled",
+  "label": "बा३ख ४८९९",
+  "baseline": "बा३ख ४८९९",
+  "cv_reading": "बा३ख ४८९९",
+  "fold": 0,
+  "correct": true
+ },
+ {
+  "file": "plate_016.jpg",
+  "dir": "real_labeled",
+  "label": "बा१८च८४६७",
+  "baseline": "बा१८च८४६७",
+  "cv_reading": "बा१८च८४६७",
+  "fold": 0,
+  "correct": true
+ },
+ {
+  "file": "plate_017.jpg",
+  "dir": "real_labeled",
+  "label": "बा१ज ३६५",
+  "baseline": "बा१ज ३६५",
+  "cv_reading": "बा१ज ३६५",
+  "fold": 0,
+  "correct": true
+ },
+ {
+  "file": "plate_028.jpg",
+  "dir": "real_labeled",
+  "label": "बा६च २२१०",
+  "baseline": "बा६च २२१०",
+  "cv_reading": "बा६च २२१०",
+  "fold": 0,
+  "correct": true
+ },
+ {
+  "file": "plate_031.jpg",
+  "dir": "real_labeled",
+  "label": "बा९४प ९९२४",
+  "baseline": "बा९४प ९९२४",
+  "cv_reading": "बा९४प ९९२४",
+  "fold": 0,
+  "correct": true
+ },
+ {
+  "file": "plate_033.jpg",
+  "dir": "real_labeled",
+  "label": "बा६च७९२",
+  "baseline": "बा६च७९२",
+  "cv_reading": "बा६च७९९",
+  "fold": 0,
+  "correct": false
+ },
+ {
+  "file": "plate_037.jpg",
+  "dir": "real_labeled",
+  "label": "बा१ज१२२४",
+  "baseline": "बा१ज१२२२",
+  "cv_reading": "बा१ज१२२४",
+  "fold": 0,
+  "correct": true
+ },
+ {
+  "file": "plate_039.jpg",
+  "dir": "real_labeled",
+  "label": "बा१०च७३५",
+  "baseline": "ब१०च ७५५",
+  "cv_reading": "बा१०च७५५",
+  "fold": 2,
+  "correct": false
+ },
+ {
+  "file": "plate_042.jpg",
+  "dir": "real_labeled",
+  "label": "बा१६च१४६३",
+  "baseline": "बा१६च१४६३",
+  "cv_reading": "बा१६च१४६३",
+  "fold": 0,
+  "correct": true
+ },
+ {
+  "file": "plate_044.jpg",
+  "dir": "real_labeled",
+  "label": "बा१२च ६६०८",
+  "baseline": "बा१२च ६६०८",
+  "cv_reading": "बा१२च ६६०८",
+  "fold": 0,
+  "correct": true
+ },
+ {
+  "file": "plate_047.jpg",
+  "dir": "real_labeled",
+  "label": "बा२ज५६७४",
+  "baseline": "बा२ज५५६७४",
+  "cv_reading": "बा२ज५५७७",
+  "fold": 0,
+  "correct": false
+ },
+ {
+  "file": "plate_048.jpg",
+  "dir": "real_labeled",
+  "label": "बा९२प ५०३०",
+  "baseline": "बा९२प ५०३०",
+  "cv_reading": "बा९२प ५०३०",
+  "fold": 1,
+  "correct": true
+ },
+ {
+  "file": "plate_055.jpg",
+  "dir": "real_labeled",
+  "label": "बा१९च५३६७",
+  "baseline": "बा१९च५३६७",
+  "cv_reading": "बा१९च५३६७",
+  "fold": 2,
+  "correct": true
+ },
+ {
+  "file": "nisha2_003.jpg",
+  "dir": "real_labeled",
+  "label": "ना३५प ६२२५",
+  "baseline": "ना३५प ६२२५",
+  "cv_reading": "ना३५प ६२२५",
+  "fold": 3,
+  "correct": true
+ },
+ {
+  "file": "nisha2_006.jpg",
+  "dir": "real_labeled",
+  "label": "ना२३प १७१२",
+  "baseline": "ना२३प १७१२",
+  "cv_reading": "ना२३प १७१२",
+  "fold": 2,
+  "correct": true
+ },
+ {
+  "file": "nisha2_007.jpg",
+  "dir": "real_labeled",
+  "label": "बा९०प ८१०१",
+  "baseline": "बा९०प ८१०१",
+  "cv_reading": "बा९०प ८१०१",
+  "fold": 4,
+  "correct": true
+ },
+ {
+  "file": "nisha2_008.jpg",
+  "dir": "real_labeled",
+  "label": "ना३७प ३७५१",
+  "baseline": "ना३७प ३७५१",
+  "cv_reading": "ना३७प ३७५१",
+  "fold": 0,
+  "correct": true
+ },
+ {
+  "file": "nisha2_009.jpg",
+  "dir": "real_labeled",
+  "label": "बा८६प ४३५२",
+  "baseline": "बा८६प ४३५",
+  "cv_reading": "बा८६प ४३५२",
+  "fold": 1,
+  "correct": true
+ },
+ {
+  "file": "nisha2_012.jpg",
+  "dir": "real_labeled",
+  "label": "ना२१प ६१४१",
+  "baseline": "ना२१प ६१४१",
+  "cv_reading": "ना२१प ६१४१",
+  "fold": 2,
+  "correct": true
+ },
+ {
+  "file": "nisha2_013.jpg",
+  "dir": "real_labeled",
+  "label": "बा२०च५९",
+  "baseline": "बा२०च५५",
+  "cv_reading": "बा२०च५५९",
+  "fold": 0,
+  "correct": false
+ },
+ {
+  "file": "nisha2_014.jpg",
+  "dir": "real_labeled",
+  "label": "ना२०प ४१०६",
+  "baseline": "ना२०प ४१०६",
+  "cv_reading": "ना२०प ४१०६",
+  "fold": 3,
+  "correct": true
+ },
+ {
+  "file": "nisha2_018.jpg",
+  "dir": "real_labeled",
+  "label": "बा८च १५८६",
+  "baseline": "बा८८ ५७६",
+  "cv_reading": "बा८८च ५५६७",
+  "fold": 4,
+  "correct": false
+ },
+ {
+  "file": "nisha2_019.jpg",
+  "dir": "real_labeled",
+  "label": "ना३३प २६९",
+  "baseline": "ना३३प २६९",
+  "cv_reading": "ना३३प २६९",
+  "fold": 0,
+  "correct": true
+ },
+ {
+  "file": "nisha2_021.jpg",
+  "dir": "real_labeled",
+  "label": "बा५४प ६१९६",
+  "baseline": "बा५४प ६१९६",
+  "cv_reading": "बा५४प ६१९६",
+  "fold": 3,
+  "correct": true
+ },
+ {
+  "file": "nisha2_023.jpg",
+  "dir": "real_labeled",
+  "label": "लु८८प ५७०५",
+  "baseline": "लु८८प ५७०५",
+  "cv_reading": "लु८८प ५७०५",
+  "fold": 1,
+  "correct": true
+ },
+ {
+  "file": "nisha2_024.jpg",
+  "dir": "real_labeled",
+  "label": "बा२क ९४२२",
+  "baseline": "बा२क ९४२२",
+  "cv_reading": "बा२क ९४२२",
+  "fold": 1,
+  "correct": true
+ },
+ {
+  "file": "nisha2_026.jpg",
+  "dir": "real_labeled",
+  "label": "ना५१प ७१०३",
+  "baseline": "ना५१प ७१०३",
+  "cv_reading": "ना५१प ७१०३",
+  "fold": 2,
+  "correct": true
+ },
+ {
+  "file": "nisha2_028.jpg",
+  "dir": "real_labeled",
+  "label": "ना२९प ९८१४",
+  "baseline": "ना२९प ९८१४",
+  "cv_reading": "ना२९प ९८१४",
+  "fold": 2,
+  "correct": true
+ },
+ {
+  "file": "nisha2_037.jpg",
+  "dir": "real_labeled",
+  "label": "ना१५प ५०९५",
+  "baseline": "ना१५प ५०९५",
+  "cv_reading": "ना१५प ५०९५",
+  "fold": 2,
+  "correct": true
+ },
+ {
+  "file": "ishwor_002.jpg",
+  "dir": "real_labeled2",
+  "label": "बा२ज९२८",
+  "baseline": "बा२ज९२८",
+  "cv_reading": "बा२ज९२८",
+  "fold": 1,
+  "correct": true
+ },
+ {
+  "file": "ishwor_004.jpg",
+  "dir": "real_labeled2",
+  "label": "०२९च३३७६",
+  "baseline": "०२९च३३७६",
+  "cv_reading": "०२९च३३७६",
+  "fold": 3,
+  "correct": true
+ },
+ {
+  "file": "ishwor_006.jpg",
+  "dir": "real_labeled2",
+  "label": "००२ज६२७०",
+  "baseline": "००२डी ०७०७",
+  "cv_reading": "००२ज६२७०",
+  "fold": 3,
+  "correct": true
+ },
+ {
+  "file": "ishwor_008.jpg",
+  "dir": "real_labeled2",
+  "label": "बा१य ११२३",
+  "baseline": "बा१य ११२३",
+  "cv_reading": "बा१य ११२३",
+  "fold": 3,
+  "correct": true
+ },
+ {
+  "file": "ishwor_009.jpg",
+  "dir": "real_labeled2",
+  "label": "बा५५प२३२६",
+  "baseline": "बा५५प२५२६",
+  "cv_reading": "बा५५प२३०",
+  "fold": 4,
+  "correct": false
+ },
+ {
+  "file": "ishwor_014.jpg",
+  "dir": "real_labeled2",
+  "label": "०२७च१७६५",
+  "baseline": "०२७च१७६५",
+  "cv_reading": "०२७च१७६५",
+  "fold": 0,
+  "correct": true
+ },
+ {
+  "file": "ishwor_015.jpg",
+  "dir": "real_labeled2",
+  "label": "०३१प २०५०",
+  "baseline": "०३१ञ २०५०",
+  "cv_reading": "०३१प २०५०",
+  "fold": 1,
+  "correct": true
+ },
+ {
+  "file": "ishwor_016.jpg",
+  "dir": "real_labeled2",
+  "label": "बा१६च४८७०",
+  "baseline": "८२७लु ८४२७",
+  "cv_reading": "०१६क ८२२७",
+  "fold": 3,
+  "correct": false
+ },
+ {
+  "file": "ishwor_020.jpg",
+  "dir": "real_labeled2",
+  "label": "बा३ख९२७९",
+  "baseline": "बा३ख९२९९",
+  "cv_reading": "बा३ख९२७९",
+  "fold": 1,
+  "correct": true
+ },
+ {
+  "file": "ishwor_023.jpg",
+  "dir": "real_labeled2",
+  "label": "बा१४च९३४४",
+  "baseline": "बा१४च९३४४",
+  "cv_reading": "बा१४च९३४४",
+  "fold": 2,
+  "correct": true
+ },
+ {
+  "file": "ishwor_026.jpg",
+  "dir": "real_labeled2",
+  "label": "बा४ख५९७७",
+  "baseline": "बा४ख५९७७",
+  "cv_reading": "बा४ख५९७७",
+  "fold": 3,
+  "correct": true
+ },
+ {
+  "file": "ishwor_028.jpg",
+  "dir": "real_labeled2",
+  "label": "ग१च ८८४२",
+  "baseline": "ग१च ८८४२",
+  "cv_reading": "ग१च ८८४२",
+  "fold": 4,
+  "correct": true
+ },
+ {
+  "file": "ishwor_029.jpg",
+  "dir": "real_labeled2",
+  "label": "००२ज५८६७",
+  "baseline": "००२ज५०६७",
+  "cv_reading": "००२ज५८६७",
+  "fold": 0,
+  "correct": true
+ },
+ {
+  "file": "ishwor_033.jpg",
+  "dir": "real_labeled2",
+  "label": "०३०प ०९२६",
+  "baseline": "डी३४च ०९२६",
+  "cv_reading": "०३०प ०९२६",
+  "fold": 1,
+  "correct": true
+ },
+ {
+  "file": "ishwor_034.jpg",
+  "dir": "real_labeled2",
+  "label": "०२६प ७७९२",
+  "baseline": "०२६च ७७९२",
+  "cv_reading": "०२६प ७७९२",
+  "fold": 2,
+  "correct": true
+ },
+ {
+  "file": "ishwor_037.jpg",
+  "dir": "real_labeled2",
+  "label": "बा५८प ४०९३",
+  "baseline": "बा५८प ४०९३",
+  "cv_reading": "बा५८प ४०९३",
+  "fold": 4,
+  "correct": true
+ },
+ {
+  "file": "ishwor_038.jpg",
+  "dir": "real_labeled2",
+  "label": "०२४च६७०८",
+  "baseline": "०२३प ७४६५",
+  "cv_reading": "०२४च६७०८",
+  "fold": 2,
+  "correct": true
+ },
+ {
+  "file": "ishwor_039.jpg",
+  "dir": "real_labeled2",
+  "label": "०२७च८७५४",
+  "baseline": "०२७च८७५४",
+  "cv_reading": "०२७च८७५४",
+  "fold": 3,
+  "correct": true
+ },
+ {
+  "file": "ishwor_040.jpg",
+  "dir": "real_labeled2",
+  "label": "बा५२प ५४६१",
+  "baseline": "बा५२प ५४६१",
+  "cv_reading": "बा५२प ५४६१",
+  "fold": 4,
+  "correct": true
+ },
+ {
+  "file": "ishwor_041.jpg",
+  "dir": "real_labeled2",
+  "label": "बा२ज९",
+  "baseline": "बा२ज२२",
+  "cv_reading": "बा२ज८२२",
+  "fold": 1,
+  "correct": false
+ },
+ {
+  "file": "ishwor_049.jpg",
+  "dir": "real_labeled2",
+  "label": "बा९९प ७६९६",
+  "baseline": "बा९९प ७६९६",
+  "cv_reading": "बा९९प ७६९६",
+  "fold": 4,
+  "correct": true
+ },
+ {
+  "file": "ishwor_058.jpg",
+  "dir": "real_labeled2",
+  "label": "०४०प ०१४२",
+  "baseline": "ना६डी ०१२",
+  "cv_reading": "०४०प ०१४",
+  "fold": 0,
+  "correct": false
+ },
+ {
+  "file": "ishwor_060.jpg",
+  "dir": "real_labeled2",
+  "label": "बा५च ६८९७",
+  "baseline": "बा५च ६८९७",
+  "cv_reading": "बा५च ६८९७",
+  "fold": 1,
+  "correct": true
+ },
+ {
+  "file": "ishwor_061.jpg",
+  "dir": "real_labeled2",
+  "label": "बा२०च७०९४",
+  "baseline": "बा२०च७०९४",
+  "cv_reading": "बा२०च७०९४",
+  "fold": 2,
+  "correct": true
+ },
+ {
+  "file": "ishwor_064.jpg",
+  "dir": "real_labeled2",
+  "label": "बा१य ११२३",
+  "baseline": "बा१य ११२३",
+  "cv_reading": "बा१य ११२३",
+  "fold": 3,
+  "correct": true
+ },
+ {
+  "file": "ishwor_065.jpg",
+  "dir": "real_labeled2",
+  "label": "बा२ख २२९९",
+  "baseline": "बा२ख २२९९",
+  "cv_reading": "बा२ख २२९९",
+  "fold": 0,
+  "correct": true
+ },
+ {
+  "file": "ishwor_067.jpg",
+  "dir": "real_labeled2",
+  "label": "बा२ज८६४",
+  "baseline": "बा७२८८६",
+  "cv_reading": "बा२ज८६६",
+  "fold": 3,
+  "correct": false
+ },
+ {
+  "file": "ishwor_071.jpg",
+  "dir": "real_labeled2",
+  "label": "बा२ख २७६",
+  "baseline": "बा२ख २७६",
+  "cv_reading": "बा२ख २७६",
+  "fold": 4,
+  "correct": true
+ },
+ {
+  "file": "ishwor_073.jpg",
+  "dir": "real_labeled2",
+  "label": "००२ज६२५१",
+  "baseline": "००२ज६२५१",
+  "cv_reading": "००२ज६२५१",
+  "fold": 0,
+  "correct": true
+ },
+ {
+  "file": "ishwor_085.jpg",
+  "dir": "real_labeled2",
+  "label": "बा२६प ५२४४",
+  "baseline": "बा२६प ५२४४",
+  "cv_reading": "बा२६प ५२४४",
+  "fold": 1,
+  "correct": true
+ },
+ {
+  "file": "ishwor_087.jpg",
+  "dir": "real_labeled2",
+  "label": "००२ज६३४२",
+  "baseline": "००२ज६३४२",
+  "cv_reading": "००२ज६३४२",
+  "fold": 2,
+  "correct": true
+ },
+ {
+  "file": "ishwor_092.jpg",
+  "dir": "real_labeled2",
+  "label": "बा३९प ९२१०",
+  "baseline": "४३९प ९२१०",
+  "cv_reading": "बा३९प ९२१०",
+  "fold": 3,
+  "correct": true
+ },
+ {
+  "file": "ishwor_096.jpg",
+  "dir": "real_labeled2",
+  "label": "०२४च६७०८",
+  "baseline": "०२४बा ७०६३",
+  "cv_reading": "०२४प६७०८",
+  "fold": 2,
+  "correct": false
+ },
+ {
+  "file": "ishwor_099.jpg",
+  "dir": "real_labeled2",
+  "label": "बा७०प ३८०४",
+  "baseline": "बा७०प ३८०४",
+  "cv_reading": "बा७०प ३८०४",
+  "fold": 4,
+  "correct": true
+ },
+ {
+  "file": "ishwor_110.jpg",
+  "dir": "real_labeled2",
+  "label": "बा८९प ५३८०",
+  "baseline": "बा८२प ५३८१",
+  "cv_reading": "बा८९प ५३८०",
+  "fold": 0,
+  "correct": true
+ },
+ {
+  "file": "ishwor_115.jpg",
+  "dir": "real_labeled2",
+  "label": "०२३च८५८४",
+  "baseline": "०२३च८५८४",
+  "cv_reading": "०२३च८५८४",
+  "fold": 1,
+  "correct": true
+ },
+ {
+  "file": "ishwor_117.jpg",
+  "dir": "real_labeled2",
+  "label": "बा७७प ५४३८",
+  "baseline": "बा७७प ५४३८",
+  "cv_reading": "बा७७प ५४३८",
+  "fold": 2,
+  "correct": true
+ },
+ {
+  "file": "ishwor_135.jpg",
+  "dir": "real_labeled2",
+  "label": "०३८प २५६४",
+  "baseline": "ञ३६से २५४",
+  "cv_reading": "०३०प २५६४",
+  "fold": 3,
+  "correct": false
+ },
+ {
+  "file": "ishwor_137.jpg",
+  "dir": "real_labeled2",
+  "label": "बा७८प ९४५६",
+  "baseline": "बा७८प ९४५६",
+  "cv_reading": "बा७८प ९४५६",
+  "fold": 4,
+  "correct": true
+ },
+ {
+  "file": "ishwor_140.jpg",
+  "dir": "real_labeled2",
+  "label": "बा२झ २२१४",
+  "baseline": "बा२झ २२१४",
+  "cv_reading": "बा२झ २२१४",
+  "fold": 0,
+  "correct": true
+ },
+ {
+  "file": "ishwor_142.jpg",
+  "dir": "real_labeled2",
+  "label": "००२ज६०३६",
+  "baseline": "००२ज६०३६",
+  "cv_reading": "००२ज६०३६",
+  "fold": 1,
+  "correct": true
+ },
+ {
+  "file": "ishwor_154.jpg",
+  "dir": "real_labeled2",
+  "label": "०४२प ६१३६",
+  "baseline": "डी४६ह ६१३६",
+  "cv_reading": "०४०प ६१३६",
+  "fold": 2,
+  "correct": false
+ },
+ {
+  "file": "ishwor_156.jpg",
+  "dir": "real_labeled2",
+  "label": "०२८च१३७५",
+  "baseline": "०२८च१३७५",
+  "cv_reading": "०२८च१३७५",
+  "fold": 3,
+  "correct": true
+ },
+ {
+  "file": "ishwor_158.jpg",
+  "dir": "real_labeled2",
+  "label": "बा९६प ४७३३",
+  "baseline": "बा९६प ४७३३",
+  "cv_reading": "बा९६प ४७३३",
+  "fold": 3,
+  "correct": true
+ },
+ {
+  "file": "ishwor_166.jpg",
+  "dir": "real_labeled2",
+  "label": "बा१प १०५५",
+  "baseline": "बा१प १०५५",
+  "cv_reading": "बा१प १०५५",
+  "fold": 4,
+  "correct": true
+ },
+ {
+  "file": "ishwor_168.jpg",
+  "dir": "real_labeled2",
+  "label": "बा७९प ७८४८",
+  "baseline": "बा७९ञ ७८४८",
+  "cv_reading": "बा७९प ७८४८",
+  "fold": 0,
+  "correct": true
+ },
+ {
+  "file": "ishwor_170.jpg",
+  "dir": "real_labeled2",
+  "label": "बा१०च ७३५",
+  "baseline": "बा१०च ७३५",
+  "cv_reading": "बा१०च ७३५",
+  "fold": 3,
+  "correct": true
+ },
+ {
+  "file": "ishwor_172.jpg",
+  "dir": "real_labeled2",
+  "label": "बा३२प ५०७६",
+  "baseline": "ना३२प ५०७६",
+  "cv_reading": "बा३२प ५०७६",
+  "fold": 1,
+  "correct": true
+ },
+ {
+  "file": "ishwor_173.jpg",
+  "dir": "real_labeled2",
+  "label": "बा५४प ६४५४",
+  "baseline": "बा५४प ६४५४",
+  "cv_reading": "बा५४प ६४५४",
+  "fold": 2,
+  "correct": true
+ },
+ {
+  "file": "ishwor_185.jpg",
+  "dir": "real_labeled2",
+  "label": "बा५८प ४०९३",
+  "baseline": "बा१८प ४७९३",
+  "cv_reading": "बा५८प ४०९३",
+  "fold": 4,
+  "correct": true
+ },
+ {
+  "file": "ishwor_188.jpg",
+  "dir": "real_labeled2",
+  "label": "बा६७प ४६११",
+  "baseline": "बा६७प ४६११",
+  "cv_reading": "बा६७प ४६११",
+  "fold": 4,
+  "correct": true
+ },
+ {
+  "file": "ishwor_189.jpg",
+  "dir": "real_labeled2",
+  "label": "बा४७प ६५७२",
+  "baseline": "बा४७प ६५७२",
+  "cv_reading": "बा४७प ६५७२",
+  "fold": 3,
+  "correct": true
+ },
+ {
+  "file": "ishwor_193.jpg",
+  "dir": "real_labeled2",
+  "label": "०२७च६३३१",
+  "baseline": "०२७च ३३१८",
+  "cv_reading": "०२७च६३३१",
+  "fold": 2,
+  "correct": true
+ },
+ {
+  "file": "ishwor_207.jpg",
+  "dir": "real_labeled2",
+  "label": "बा३ख ११११",
+  "baseline": "बा३ख ११११",
+  "cv_reading": "बा३ख ११११",
+  "fold": 4,
+  "correct": true
+ },
+ {
+  "file": "ishwor_210.jpg",
+  "dir": "real_labeled2",
+  "label": "बा३ख९२७९",
+  "baseline": "बा३ख९२७९",
+  "cv_reading": "बा३ख९२७९",
+  "fold": 1,
+  "correct": true
+ },
+ {
+  "file": "ishwor_215.jpg",
+  "dir": "real_labeled2",
+  "label": "बा४ख७३०",
+  "baseline": "बा४ख७७३०",
+  "cv_reading": "बा४ख७७३०",
+  "fold": 0,
+  "correct": false
+ },
+ {
+  "file": "ishwor_222.jpg",
+  "dir": "real_labeled2",
+  "label": "बा२०च ६०९४",
+  "baseline": "बा२०च ६०९४",
+  "cv_reading": "बा२०च ६०९४",
+  "fold": 1,
+  "correct": true
+ },
+ {
+  "file": "ishwor_223.jpg",
+  "dir": "real_labeled2",
+  "label": "बा२ज ५७३२",
+  "baseline": "बा२ज ५७३२",
+  "cv_reading": "बा२ज ५७३२",
+  "fold": 2,
+  "correct": true
+ },
+ {
+  "file": "ishwor_234.jpg",
+  "dir": "real_labeled2",
+  "label": "बा९च ५३१६",
+  "baseline": "बा९च ५३१६",
+  "cv_reading": "बा९च ५३१६",
+  "fold": 4,
+  "correct": true
+ },
+ {
+  "file": "ishwor_279.jpg",
+  "dir": "real_labeled2",
+  "label": "बा२५प ३६१२",
+  "baseline": "बा२५प ३६१२",
+  "cv_reading": "बा२५प ३६१२",
+  "fold": 4,
+  "correct": true
+ },
+ {
+  "file": "ishwor_286.jpg",
+  "dir": "real_labeled2",
+  "label": "बा९६प ४७३३",
+  "baseline": "बा९६प ४७३३",
+  "cv_reading": "बा९६प ४७३३",
+  "fold": 3,
+  "correct": true
+ },
+ {
+  "file": "ishwor_497.jpg",
+  "dir": "real_labeled2",
+  "label": "०२७च०९०३",
+  "baseline": "०२७च०९०३",
+  "cv_reading": "०२७च०९०३",
+  "fold": 3,
+  "correct": true
+ },
+ {
+  "file": "nisha_002.jpg",
+  "dir": "real_labeled3",
+  "label": "००२प ९३२४",
+  "baseline": "००२च ९३२४",
+  "cv_reading": "००२प ९३२४",
+  "fold": 4,
+  "correct": true
+ },
+ {
+  "file": "nisha_006.jpg",
+  "dir": "real_labeled3",
+  "label": "००८प ७१७५",
+  "baseline": "००८प ७१७५",
+  "cv_reading": "००८प ७१७५",
+  "fold": 3,
+  "correct": true
+ },
+ {
+  "file": "nisha_008.jpg",
+  "dir": "real_labeled3",
+  "label": "००२प ५९६५",
+  "baseline": "००२को ५९६५",
+  "cv_reading": "००२प ५९६५",
+  "fold": 1,
+  "correct": true
+ },
+ {
+  "file": "nisha_011.jpg",
+  "dir": "real_labeled3",
+  "label": "ना१क २४३१",
+  "baseline": "ना१क २२११",
+  "cv_reading": "ना१क २४११",
+  "fold": 0,
+  "correct": false
+ },
+ {
+  "file": "nisha_015.jpg",
+  "dir": "real_labeled3",
+  "label": "००१प ६९२३",
+  "baseline": "६००च ६९२३",
+  "cv_reading": "००१प ६९२३",
+  "fold": 1,
+  "correct": true
+ },
+ {
+  "file": "nisha_017.jpg",
+  "dir": "real_labeled3",
+  "label": "ना१७प १००७",
+  "baseline": "ना१७ख १००७",
+  "cv_reading": "ना१७प १००७",
+  "fold": 2,
+  "correct": true
+ },
+ {
+  "file": "nisha_019.jpg",
+  "dir": "real_labeled3",
+  "label": "००४प ५५३५",
+  "baseline": "बा४०ञ ५५३५",
+  "cv_reading": "००४प ५५३५",
+  "fold": 3,
+  "correct": true
+ },
+ {
+  "file": "nisha_028.jpg",
+  "dir": "real_labeled3",
+  "label": "००२प ७९७७",
+  "baseline": "बा००क ७९७७",
+  "cv_reading": "बा००प ७९७७",
+  "fold": 1,
+  "correct": false
+ },
+ {
+  "file": "nisha_029.jpg",
+  "dir": "real_labeled3",
+  "label": "००१प ९६९",
+  "baseline": "००१प ९६९",
+  "cv_reading": "००१प ९६९",
+  "fold": 3,
+  "correct": true
+ },
+ {
+  "file": "nisha_035.jpg",
+  "dir": "real_labeled3",
+  "label": "ना४४प ६९८९",
+  "baseline": "ना४४प ६९९९",
+  "cv_reading": "ना४४प ६९८९",
+  "fold": 4,
+  "correct": true
+ },
+ {
+  "file": "nisha_038.jpg",
+  "dir": "real_labeled3",
+  "label": "०२प६५४०",
+  "baseline": "०२७प६५४४०",
+  "cv_reading": "०२प६६४०",
+  "fold": 0,
+  "correct": false
+ },
+ {
+  "file": "nisha_043.jpg",
+  "dir": "real_labeled3",
+  "label": "००५प १२४७",
+  "baseline": "२०७क १२४७",
+  "cv_reading": "००५प १२४७",
+  "fold": 1,
+  "correct": true
+ },
+ {
+  "file": "nisha_044.jpg",
+  "dir": "real_labeled3",
+  "label": "००४प ७५०६",
+  "baseline": "बा००प ७५०६",
+  "cv_reading": "००४प ७५०६",
+  "fold": 2,
+  "correct": true
+ },
+ {
+  "file": "nisha_046.jpg",
+  "dir": "real_labeled3",
+  "label": "०२प ८००",
+  "baseline": "ना३६लु ८००",
+  "cv_reading": "०३३प ८००",
+  "fold": 4,
+  "correct": false
+ },
+ {
+  "file": "nisha_056.jpg",
+  "dir": "real_labeled3",
+  "label": "बा९०प ३८५२",
+  "baseline": "लु९०प ३८५२",
+  "cv_reading": "बा९०प ३८५२",
+  "fold": 2,
+  "correct": true
+ },
+ {
+  "file": "nisha_062.jpg",
+  "dir": "real_labeled3",
+  "label": "ना५५प १५२६",
+  "baseline": "ना५५प १५६६",
+  "cv_reading": "ना५५प १५२६",
+  "fold": 1,
+  "correct": true
+ },
+ {
+  "file": "nisha_063.jpg",
+  "dir": "real_labeled3",
+  "label": "बा९०प ५९१२",
+  "baseline": "बा९०प ५९१२",
+  "cv_reading": "बा९०प ५९१२",
+  "fold": 3,
+  "correct": true
+ },
+ {
+  "file": "nisha_072.jpg",
+  "dir": "real_labeled3",
+  "label": "००२प ८२५३",
+  "baseline": "बा००ह ८२५३",
+  "cv_reading": "बा०२ह ८२५३",
+  "fold": 4,
+  "correct": false
+ },
+ {
+  "file": "nisha_076.jpg",
+  "dir": "real_labeled3",
+  "label": "ना४५प ४२९६",
+  "baseline": "डी४५प ४२९६",
+  "cv_reading": "ना४५प ४२९६",
+  "fold": 0,
+  "correct": true
+ },
+ {
+  "file": "nisha_078.jpg",
+  "dir": "real_labeled3",
+  "label": "००२प ८५०५",
+  "baseline": "डी४२डी ८५०५",
+  "cv_reading": "०४२प ८५०५",
+  "fold": 1,
+  "correct": false
+ },
+ {
+  "file": "nisha_082.jpg",
+  "dir": "real_labeled3",
+  "label": "०३४प ३६४१",
+  "baseline": "०३४प ३६४१",
+  "cv_reading": "०३४प ३६४१",
+  "fold": 3,
+  "correct": true
+ },
+ {
+  "file": "nisha_087.jpg",
+  "dir": "real_labeled3",
+  "label": "००५प ३७०४",
+  "baseline": "बा५०ञ ३७०४",
+  "cv_reading": "बा२०प ३७०४",
+  "fold": 3,
+  "correct": false
+ },
+ {
+  "file": "nisha_090.jpg",
+  "dir": "real_labeled3",
+  "label": "ना४४प ४२६४",
+  "baseline": "ना४४प ४२६४",
+  "cv_reading": "ना४४प ४२६४",
+  "fold": 2,
+  "correct": true
+ },
+ {
+  "file": "nisha_091.jpg",
+  "dir": "real_labeled3",
+  "label": "ना१३प ५७८०",
+  "baseline": "ना११प ५७८०",
+  "cv_reading": "ना११प ५७८०",
+  "fold": 3,
+  "correct": false
+ },
+ {
+  "file": "nisha_092.jpg",
+  "dir": "real_labeled3",
+  "label": "ग१४प ४०९८",
+  "baseline": "ग१४को ४०९८",
+  "cv_reading": "ग१४प ४०९८",
+  "fold": 3,
+  "correct": true
+ },
+ {
+  "file": "nisha_097.jpg",
+  "dir": "real_labeled3",
+  "label": "ना५९प ३५६९",
+  "baseline": "ना५९प ३५५",
+  "cv_reading": "ना५९प ३५४",
+  "fold": 4,
+  "correct": false
+ },
+ {
+  "file": "nisha_098.jpg",
+  "dir": "real_labeled3",
+  "label": "००१प ७७९",
+  "baseline": "००१बा ७७९",
+  "cv_reading": "००१प ७७९",
+  "fold": 0,
+  "correct": true
+ },
+ {
+  "file": "nisha_099.jpg",
+  "dir": "real_labeled3",
+  "label": "बा८९प ५३२८",
+  "baseline": "बा८९प ५३२८",
+  "cv_reading": "बा८९प ५३२८",
+  "fold": 1,
+  "correct": true
+ },
+ {
+  "file": "nisha2_016.jpg",
+  "dir": "real_labeled3",
+  "label": "ना५४प २२७१",
+  "baseline": "ना२७प २७१",
+  "cv_reading": "ना५७प २२७१",
+  "fold": 2,
+  "correct": false
+ },
+ {
+  "file": "nisha2_031.jpg",
+  "dir": "real_labeled3",
+  "label": "०३५प २२९९",
+  "baseline": "लु३३प २२९९",
+  "cv_reading": "०३३प २२९९",
+  "fold": 3,
+  "correct": false
+ }
+]

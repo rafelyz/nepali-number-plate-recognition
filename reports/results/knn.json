@@ -57,5 +57,22 @@
     "सु": 1.0,
     "से": 1.0,
     "ह": 0.9909
+  },
+  "real_plates_164": {
+    "plates": 164,
+    "plates_correct": 31,
+    "accuracy": 0.189,
+    "interval_95": [
+      0.1365,
+      0.2558
+    ],
+    "right_count_found": 75,
+    "segmentation_fully_right": 46,
+    "chars_in_order": 0.5139,
+    "CER": 0.6199,
+    "accuracy_when_segmentation_right": 0.6739,
+    "macro_f1": 0.4394,
+    "micro_f1": 0.5155,
+    "note": "plate-ready model never trained on real plates; frozen segmenter v4"
   }
 }

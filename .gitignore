@@ -9,3 +9,25 @@ data/kaggle_cache/
 
 # Editor settings
 .vscode/
+
+# Real plate crops from the YOLO dataset (licence unchecked)
+data/plate_pool/
+
+# Extra training data shared by the plate models (regenerate with: python make_train_extra.py)
+data/processed/train_extra.npz
+
+# Large model files (re-create by running notebook 03; svm_plate.joblib is ~370 MB)
+models/svm.joblib
+models/svm_plate.joblib
+
+# CRNN training plates (regenerate with: python crnn_data.py 80000) and weights
+data/processed/crnn_*.npz
+
+# Older versions kept only on this computer (see archive/README.md)
+archive/
+
+# Large synthetic validation set (regenerate with: python make_val_large.py)
+data/processed/crnn_valv6_large.npz
+
+# macOS
+.DS_Store

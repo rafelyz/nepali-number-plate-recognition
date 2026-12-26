@@ -1,0 +1,61 @@
+{
+  "model": "Whole-plate CNN (slot heads)",
+  "final_model": "models/cnnplate_ft.pt (pre-trained on synthetic v6, fine-tuned on 164 real plates)",
+  "parameters": 11252808,
+  "slots": 10,
+  "synthetic_validation_whole_plate": 0.9075,
+  "real_plates": 164,
+  "cv_whole_plate": {
+    "correct": 130,
+    "accuracy": 0.7927,
+    "zone_letter": "104/127",
+    "digit_first": "26/37",
+    "note": "5-fold CV on the 164 labelled real plates, same folds as the CRNN, 1000 fine-tuning steps"
+  },
+  "pretrained_only_correct": 100,
+  "ms_per_plate_cpu": 2.8,
+  "error_kinds": {
+    "swapped character": 29,
+    "missing character": 14,
+    "extra character": 16
+  },
+  "synthetic_validation_large": {
+    "plates": 42857,
+    "pre-trained (synthetic only)": {
+      "correct": 39374,
+      "accuracy": 0.9187,
+      "CER": 0.0115
+    },
+    "final (fine-tuned on real plates)": {
+      "correct": 39056,
+      "accuracy": 0.9113,
+      "CER": 0.0127
+    }
+  },
+  "char_metrics_synthetic_validation": {
+    "macro_precision": 0.9818,
+    "macro_recall": 0.9795,
+    "macro_f1": 0.9806,
+    "weighted_f1": 0.9873,
+    "micro_f1": 0.9873,
+    "characters": 319833
+  },
+  "real_plates_tested": {
+    "plates": 164,
+    "correct": 130,
+    "accuracy": 0.7927,
+    "interval_95": [
+      0.7243,
+      0.8477
+    ],
+    "CER": 0.0446,
+    "char_metrics": {
+      "macro_precision": 0.9635,
+      "macro_recall": 0.9622,
+      "macro_f1": 0.9603,
+      "weighted_f1": 0.9654,
+      "micro_f1": 0.965,
+      "characters": 1255
+    }
+  }
+}

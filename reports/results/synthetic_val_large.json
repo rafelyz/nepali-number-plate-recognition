@@ -1,0 +1,26 @@
+{
+ "CRNN pre-trained (v6)": {
+  "correct": 39340,
+  "plates": 42857,
+  "accuracy": 0.9179,
+  "CER": 0.0117
+ },
+ "CRNN final (fine-tuned on 164)": {
+  "correct": 39097,
+  "plates": 42857,
+  "accuracy": 0.9123,
+  "CER": 0.0125
+ },
+ "CNN pre-trained": {
+  "correct": 39374,
+  "plates": 42857,
+  "accuracy": 0.9187,
+  "CER": 0.0115
+ },
+ "CNN final (fine-tuned on 164)": {
+  "correct": 39056,
+  "plates": 42857,
+  "accuracy": 0.9113,
+  "CER": 0.0127
+ }
+}

@@ -64,6 +64,48 @@ def standardize_per_image(X):
     return (Xf - mean) / (std + 1e-6)
 
 
+def load_train_extra():
+    """Extra training data shared by the plate-reading models (built by make_train_extra.py).
+
+    Returns (X uint8 [N, 32, 32], y int [N]): augmented copies of the training characters
+    plus crops cut from synthetic plates. Built from the TRAINING split only.
+    """
+    d = np.load(PROCESSED_DIR / "train_extra.npz")
+    return d["X"], d["y"]
+
+
+from sklearn.base import BaseEstimator, TransformerMixin  # noqa: E402
+
+
+class HOGFeatures(BaseEstimator, TransformerMixin):
+    """Histogram of Oriented Gradients for a batch of 32x32 uint8 images.
+
+    HOG describes the directions of edges in small cells instead of raw pixel values,
+    so a character that moves by a pixel or two, or gets brighter or darker, still has
+    almost the same description.
+    Defined here (not in a notebook) so saved pipelines can be loaded from anywhere.
+    """
+
+    def __init__(self, orientations=9, pixels_per_cell=8, cells_per_block=2, sqrt=True):
+        self.orientations = orientations
+        self.pixels_per_cell = pixels_per_cell
+        self.cells_per_block = cells_per_block
+        self.sqrt = sqrt
+
+    def fit(self, X, y=None):
+        return self
+
+    def transform(self, X):
+        from skimage.feature import hog
+        X = np.asarray(X)
+        return np.stack([
+            hog(im, orientations=self.orientations,
+                pixels_per_cell=(self.pixels_per_cell,) * 2,
+                cells_per_block=(self.cells_per_block,) * 2,
+                transform_sqrt=self.sqrt, feature_vector=True)
+            for im in X]).astype(np.float32)
+
+
 # =========================================================================
 # Plate reading: whole number plate image -> text
 # =========================================================================

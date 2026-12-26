@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nepali number plate reader: compare the 4 models</title>
+<style>
+:root{--ink:#1c2430;--mut:#667085;--line:#dfe3ea;--bg:#f5f7fa;--card:#fff;--ok:#1a7f37;--bad:#b42318;--blue:#2457d6}
+*{box-sizing:border-box}body{margin:0;font:15px/1.45 -apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg)}
+.dev{font-family:"Noto Sans Devanagari","Kohinoor Devanagari","Nirmala UI","Devanagari Sangam MN",sans-serif}
+header{background:#fff;border-bottom:1px solid var(--line);padding:14px 22px}
+header h1{margin:0;font-size:19px}header p{margin:3px 0 0;color:var(--mut);font-size:13px}
+main{display:grid;grid-template-columns:380px 1fr;gap:18px;padding:18px 22px;max-width:1280px;margin:0 auto}
+@media(max-width:900px){main{grid-template-columns:1fr}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px}
+.panel h2{margin:0 0 10px;font-size:15px}
+#drop{border:2px dashed #b8c2d3;border-radius:10px;padding:22px 10px;text-align:center;color:var(--mut);cursor:pointer;transition:.15s}
+#drop.over{border-color:var(--blue);background:#eef3ff;color:var(--blue)}
+.row{display:flex;gap:8px;align-items:center;margin:10px 0 0;flex-wrap:wrap;font-size:13px}
+input[type=text]{flex:1;min-width:120px;padding:6px 8px;border:1px solid var(--line);border-radius:6px;font-size:16px}
+.tabs{display:flex;gap:6px;margin:14px 0 8px;flex-wrap:wrap}
+.tab{border:1px solid var(--line);background:#fff;border-radius:16px;padding:4px 11px;font-size:12.5px;cursor:pointer}
+.tab.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+#grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;max-height:430px;overflow:auto;padding:2px}
+.th{position:relative;border:2px solid transparent;border-radius:7px;overflow:hidden;cursor:pointer;background:#eceff4;aspect-ratio:2/1}
+.th img{width:100%;height:100%;object-fit:cover;display:block}.th.sel{border-color:var(--blue)}
+.th .b{position:absolute;left:3px;bottom:3px;background:rgba(28,36,48,.82);color:#fff;font-size:10px;padding:1px 5px;border-radius:9px}
+.hint{color:var(--mut);font-size:12px;margin-top:8px}
+#imgs{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#imgs figure{margin:0}#imgs img{width:100%;border-radius:8px;border:1px solid var(--line);background:#222;display:block}
+#imgs figcaption{font-size:12px;color:var(--mut);margin-top:4px}
+#truth{margin:12px 0;padding:10px 12px;border-radius:8px;background:#f0f4ff;border:1px solid #d6e0ff;font-size:14px}
+#cards{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+@media(max-width:700px){#cards,#imgs{grid-template-columns:1fr}}
+.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 14px;border-left:5px solid #98a2b3}
+.card.ok{border-left-color:var(--ok)}.card.bad{border-left-color:var(--bad)}
+.card h3{margin:0;font-size:14.5px}.role{font-size:11.5px;color:var(--mut);margin:2px 0 8px}
+.read{font-size:30px;min-height:44px;letter-spacing:.5px;word-break:break-all}
+.meta{font-size:12px;color:var(--mut);display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.pill{display:inline-block;font-size:11.5px;padding:1px 8px;border-radius:10px;margin-left:6px}
+.pill.ok{background:#e7f6ec;color:var(--ok)}.pill.bad{background:#fdecea;color:var(--bad)}
+.held{margin-top:7px;padding-top:6px;border-top:1px dashed var(--line);font-size:13px}
+#status{color:var(--mut);padding:30px 0;text-align:center}.err{color:var(--bad)}
+.note{font-size:12.5px;color:var(--mut);margin-top:14px}
+#picker{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:6px}
+.chip{display:flex;align-items:flex-start;gap:7px;border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:7px 11px;cursor:pointer;min-width:205px;flex:1}
+.chip input{margin-top:3px}.chip b{font-size:13.5px}.chip small{display:block;color:var(--mut);font-size:11.5px}
+.chip.on{border-color:var(--blue);background:#f2f6ff}
+.presets{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:12.5px;color:var(--mut);margin-bottom:12px}
+.presets button{border:1px solid var(--line);background:#fff;border-radius:14px;padding:3px 10px;font-size:12.5px;cursor:pointer}
+.presets button:hover{border-color:var(--blue);color:var(--blue)}
+#cards.one{grid-template-columns:1fr}#cards.one .read{font-size:40px}
+#cards.n3{grid-template-columns:1fr 1fr 1fr}@media(max-width:1100px){#cards.n3{grid-template-columns:1fr 1fr}}
+.bad-ch{background:#fdecea;color:var(--bad);border-radius:3px;text-decoration:underline wavy var(--bad) 1px}
+.rows{font-size:12.5px;color:var(--mut);margin-top:6px}
+.how{font-size:12.5px;color:var(--ink);background:#f7f8fa;border-radius:7px;padding:7px 9px;margin-top:8px}
+table.cmp{border-collapse:collapse;width:100%;margin-top:12px;font-size:13px}
+table.cmp th,table.cmp td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left}
+table.cmp th{color:var(--mut);font-weight:600;font-size:12px}
+.grp{margin-top:8px;font-size:13px}
+.vsec{margin-top:22px;border-top:2px solid var(--line);padding-top:14px}
+.vpanel{border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-top:12px;background:#fff}
+.vpanel h3{margin:0 0 4px;font-size:15px}.vx{font-size:12.5px;color:var(--mut);margin:0 0 10px}
+.vcan{width:100%;border-radius:8px;border:1px solid var(--line);background:#222;display:block}
+.chips2{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.c2{border:1.5px solid var(--line);border-radius:8px;padding:3px 9px;cursor:pointer;background:#fff;text-align:center;min-width:48px}
+.c2 .t{font-size:22px;line-height:1.2}.c2 .s{font-size:10.5px;color:var(--mut)}.c2.on{border-color:var(--blue);background:#f2f6ff}
+.c2.empty{opacity:.45}.bar{height:4px;background:#e4e8ef;border-radius:2px;margin-top:2px}.bar i{display:block;height:4px;background:var(--blue);border-radius:2px}
+.cc{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.cc .one{border:1px solid var(--line);border-radius:8px;padding:6px;text-align:center;width:150px}
+.cc img{width:64px;height:64px;image-rendering:pixelated;border:1px solid var(--line);background:#222;margin:0 1px}
+.cc .big{font-size:26px;line-height:1.3}.cc .s{font-size:10.5px;color:var(--mut);line-height:1.3}.cc .cap{font-size:10px;color:var(--mut)}
+.rowlab{font-size:12px;color:var(--mut);margin-top:10px;font-weight:600}
+.legend{font-size:12px;color:var(--mut);margin-top:6px}
+</style></head><body>
+<header><h1>Nepali number plate reader <span style="font-weight:400;color:var(--mut)">· compare the 4 models</span></h1>
+<p>Runs on this computer only: nothing is uploaded or saved. Give a cropped, front-on plate and see what each model reads.</p></header>
+<div id="filewarn" hidden style="background:#fdecea;color:#b42318;padding:10px 22px;font-size:14px"><b>This page was opened as a file, so it cannot work.</b>
+Start the program first (run_app.sh / run_app.bat, or <code>python app.py</code>) and then open <b>http://127.0.0.1:8000</b> in the browser.</div>
+<main>
+<section class="panel">
+  <h2>1. Choose a plate</h2>
+  <div id="drop">Drop a plate image here, or click to choose a file<input id="file" type="file" accept="image/*" hidden></div>
+  <div class="row"><label><input type="checkbox" id="rot"> rotate 180° (if the plate is upside down)</label></div>
+  <div class="row"><span>true text (optional):</span><input type="text" id="lab" class="dev" placeholder="e.g. बा१८च ४५६७"></div>
+  <h2 style="margin-top:16px">Or pick an example</h2>
+  <div id="grid"></div>
+</section>
+<section class="panel">
+  <h2>2. Choose the models</h2>
+  <div id="picker"></div>
+  <div class="presets">quick choice:
+    <button data-p="crnn,cnn,svm,knn">all 4 (compare)</button>
+    <button data-p="crnn,cnn">whole-plate models</button>
+    <button data-p="svm,knn">single-character models</button>
+    <button data-p="crnn">CRNN only</button>
+    <span id="modehint" style="margin-left:6px"></span></div>
+  <h2>3. What the chosen model(s) read</h2>
+  <div id="status">Pick a plate on the left.</div>
+  <div id="out" hidden>
+    <div id="imgs"><figure><img id="im0"><figcaption>the plate you gave</figcaption></figure>
+      <figure id="segfig"><img id="im1"><figcaption id="cap1"></figcaption></figure></div>
+    <div id="cmp"></div>
+    <div id="viz" class="vsec" hidden></div>
+    <div id="truth"></div><div id="agree" class="hint"></div>
+    <div id="cards"></div>
+    <div class="note">Reading format: one space between rows, no spaces inside a row, province line ignored. KNN and SVM classify one character at a time, so they need the segmenter (boxes above);
+    the CRNN and the whole-plate CNN read the whole plate directly. Characters marked red differ from the true text.</div>
+  </div>
+</section>
+</main>
+<script>
+const MODELS=[
+ {k:"crnn",name:"CRNN + CTC",role:"whole-plate reader · CNN + LSTM + CTC",how:"Looks at the whole plate image at once and writes the characters from left to right (CTC), so it needs no segmenter."},
+ {k:"cnn",name:"Whole-plate CNN",role:"whole-plate reader · 10 slot heads",how:"One CNN looks at the whole plate and fills 10 character slots at the same time. It needs no segmenter."},
+ {k:"svm",name:"SVM (HOG)",role:"single-character classifier · needs the segmenter",how:"First the segmenter cuts the plate into single characters (green/blue boxes above), then the SVM names each one. A wrong cut gives a wrong reading."},
+ {k:"knn",name:"KNN",role:"single-character classifier · needs the segmenter",how:"First the segmenter cuts the plate into single characters (green/blue boxes above), then KNN names each one by its nearest examples. A wrong cut gives a wrong reading."}];
+const $=id=>document.getElementById(id);
+let examples=[],sel=null,last=null,busy=false,cur=null;   // cur = {src,rot,url,res:{},seg,truth}
+let chosen=new Set((localStorage.getItem("models")||"crnn,cnn,svm,knn").split(",").filter(k=>MODELS.some(m=>m.k===k)));
+if(!chosen.size)chosen=new Set(["crnn"]);
+function esc(s){return (s||"").replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]))}
+function toks(s){const t=[];for(const ch of Array.from(s||"")){if(ch===" "){t.push(" ");continue}
+  if(t.length&&(/\p{M}/u.test(ch)||/\u094D$/.test(t[t.length-1])))t[t.length-1]+=ch;else t.push(ch)}return t}
+function diffMask(read,truth){const a=toks(read),b=toks(truth),n=a.length,m=b.length;
+ const L=Array.from({length:n+1},()=>new Array(m+1).fill(0));
+ for(let i=n-1;i>=0;i--)for(let j=m-1;j>=0;j--)L[i][j]=a[i]===b[j]?L[i+1][j+1]+1:Math.max(L[i+1][j],L[i][j+1]);
+ const ok=new Array(n).fill(false);let i=0,j=0;
+ while(i<n&&j<m){if(a[i]===b[j]){ok[i]=true;i++;j++}else if(L[i+1][j]>=L[i][j+1])i++;else j++}
+ const na=a.filter(t=>t!==" ").length,nb=b.filter(t=>t!==" ").length;
+ const matched=a.filter((t,k)=>ok[k]&&t!==" ").length;
+ return {a,ok,errors:Math.max(na-matched,nb-matched)}}
+function render(read,truth){if(!read)return'<span style="color:var(--mut);font-size:16px">(nothing read)</span>';
+ if(!truth)return esc(read);const d=diffMask(read,truth);
+ return d.a.map((t,k)=>d.ok[k]||t===" "?esc(t):`<span class="bad-ch">${esc(t)}</span>`).join("")}
+function errs(read,truth){return truth?diffMask(read,truth).errors:null}
+function drawPicker(){$("picker").innerHTML=MODELS.map(m=>`<label class="chip ${chosen.has(m.k)?"on":""}"><input type="checkbox" data-k="${m.k}" ${chosen.has(m.k)?"checked":""}><span><b>${m.name}</b><small>${m.role}</small></span></label>`).join("");
+ document.querySelectorAll("#picker input").forEach(i=>i.onchange=()=>{const k=i.dataset.k;
+  if(i.checked)chosen.add(k);else{if(chosen.size===1){i.checked=true;return}chosen.delete(k)}setChosen()});
+ $("modehint").textContent=chosen.size===1?"single-model view":`comparing ${chosen.size} models`}
+function setChosen(){localStorage.setItem("models",[...chosen].join(","));drawPicker();if(cur)ensure()}
+document.querySelectorAll(".presets button").forEach(b=>b.onclick=()=>{chosen=new Set(b.dataset.p.split(","));setChosen()});
+function drawGrid(){const gr=$("grid");gr.innerHTML="";
+ for(const e of examples){const d=document.createElement("div");d.className="th"+(sel===e.id?" sel":"");d.title=e.label||"";
+  d.innerHTML=`<img loading="lazy" src="/api/img?id=${encodeURIComponent(e.id)}">`;
+  d.onclick=()=>{sel=e.id;$("lab").value=e.label||"";run({example:e.id});drawGrid()};gr.appendChild(d)}}
+async function init(){drawPicker();examples=await (await fetch("/api/examples")).json();drawGrid()}
+const drop=$("drop"),fi=$("file");
+drop.onclick=()=>fi.click();fi.onchange=()=>fi.files[0]&&upload(fi.files[0]);
+["dragenter","dragover"].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.add("over")}));
+["dragleave","drop"].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.remove("over")}));
+drop.addEventListener("drop",e=>{const f=e.dataTransfer.files[0];f&&upload(f)});
+$("rot").onchange=()=>{if(last)run(last)};
+$("lab").oninput=()=>{if(cur&&Object.keys(cur.res).length)show()};
+function upload(f){sel=null;drawGrid();$("lab").value="";run({file:f})}
+function run(src){last=src;const rot=$("rot").checked?1:0;
+ cur={src,rot,res:{},seg:null,truth:"",url:src.example?`/api/img?id=${encodeURIComponent(src.example)}`:URL.createObjectURL(src.file)};ensure()}
+async function ensure(){if(busy){cur.again=true;return}
+ const need=[...chosen].filter(k=>!cur.res[k]);if(!need.length){show();return}
+ busy=true;$("out").hidden=true;$("status").hidden=false;$("status").className="";
+ $("status").textContent="Reading the plate with "+need.map(k=>MODELS.find(m=>m.k===k).name).join(", ")+" ...";
+ const q=`rotate=${cur.rot}&models=${need.join(",")}`;let res;
+ try{if(cur.src.example)res=await (await fetch(`/api/example?id=${encodeURIComponent(cur.src.example)}&${q}`)).json();
+  else res=await (await fetch(`/api/predict?${q}`,{method:"POST",body:cur.src.file})).json();
+  if(res.error)throw new Error(res.error);
+  for(const k of need)cur.res[k]=res[k];if(res.segmentation)cur.seg=res.segmentation;if(res.truth)cur.truth=res.truth.label||"";
+  busy=false;if(cur.again){cur.again=false;return ensure()}show()}
+ catch(e){busy=false;$("status").className="err";$("status").textContent="Could not read this plate: "+e.message}}
+function rowsOf(r){const p=(r||"").split(" ").filter(x=>x);return p.length?`${p.length} row${p.length>1?"s":""}: `+p.map(x=>`<span class="dev">${esc(x)}</span>`).join(" / "):""}
+function show(){const keys=MODELS.filter(m=>chosen.has(m.k)&&cur.res[m.k]);
+ $("status").hidden=true;$("out").hidden=false;
+ const im0=$("im0");im0.src=cur.url;im0.style.transform=cur.rot?"rotate(180deg)":"none";
+ const needSeg=keys.some(m=>m.k==="knn"||m.k==="svm")&&cur.seg;$("segfig").hidden=!needSeg;$("imgs").style.gridTemplateColumns=needSeg?"":"1fr";
+ if(needSeg){$("im1").src=cur.seg.image;$("cap1").textContent=`what the segmenter found (used by KNN and SVM): ${cur.seg.characters} characters in ${cur.seg.rows.length} row(s) [${cur.seg.rows.join("+")}]`}
+ const typed=$("lab").value.trim();const truth=typed||cur.truth||"";
+ $("truth").innerHTML=truth?`True text: <b class="dev" style="font-size:20px">${esc(truth)}</b>`:'<span style="color:var(--mut)">No true text given: type it in the box on the left to see which models are right.</span>';
+ const n=keys.length;$("cards").className=n===1?"one":(n===3?"n3":"");
+ $("cards").innerHTML=keys.map(m=>{const v=cur.res[m.k];const ok=truth?v.reading===truth:null;const e=errs(v.reading,truth);
+  const pill=truth?(ok?'<span class="pill ok">✓ correct</span>':`<span class="pill bad">✗ wrong · ${e} character${e===1?"":"s"} off</span>`):"";
+  return `<div class="card ${truth?(ok?"ok":"bad"):""}"><h3>${m.name}${pill}</h3><div class="role">${m.role}</div>
+   <div class="read dev">${render(v.reading,truth)}</div><div class="rows">${rowsOf(v.reading)}</div>
+   <div class="meta"><span>${v.ms} ms${m.k==="knn"||m.k==="svm"?" (incl. segmenting)":""}</span></div>${n===1?`<div class="how">${m.how}</div>`:""}</div>`}).join("");
+ let c="";if(n>=2){
+  const groups={};keys.forEach(m=>{(groups[cur.res[m.k].reading]=groups[cur.res[m.k].reading]||[]).push(m.name)});
+  const gl=Object.entries(groups).sort((a,b)=>b[1].length-a[1].length);
+  c=gl.length===1?`<div class="grp"><b>All ${n} models give the same reading.</b></div>`:
+   `<div class="grp"><b>Agreement:</b> `+gl.map(([r,ns])=>`${ns.join(" + ")} → <span class="dev">${esc(r)||"(nothing)"}</span>`).join(" &nbsp;|&nbsp; ")+`</div>`;
+  c+=`<table class="cmp"><tr><th>model</th><th>reading</th>${truth?"<th>result</th><th>characters off</th>":""}<th>time</th></tr>`+
+   keys.map(m=>{const v=cur.res[m.k];const e=errs(v.reading,truth);return `<tr><td>${m.name}</td><td class="dev">${render(v.reading,truth)}</td>${truth?`<td>${v.reading===truth?"✓":"✗"}</td><td>${e}</td>`:""}<td>${v.ms} ms</td></tr>`}).join("")+`</table>`}
+ $("cmp").innerHTML=c;showViz(keys)}
+
+// ------------------------------------------------------------- how each model sees the plate
+const vs={crnn:0,cnn:0};
+function loadImg(src){return new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.src=src})}
+function heat(ctx,vals,w,h,W,H,alpha){const c=document.createElement("canvas");c.width=w;c.height=h;const x=c.getContext("2d");const d=x.createImageData(w,h);
+ for(let i=0;i<w*h;i++){const v=(vals[i]||0)/99;d.data[i*4]=255;d.data[i*4+1]=Math.round(210*(1-v));d.data[i*4+2]=0;d.data[i*4+3]=Math.round(255*alpha*Math.pow(v,1.6))}
+ x.putImageData(d,0,0);ctx.imageSmoothingEnabled=true;ctx.drawImage(c,0,0,W,H)}
+async function paint(canvasId,inputUrl,size,vals,vw,vh){const cv=$(canvasId);if(!cv)return;const S=3;cv.width=size[1]*S;cv.height=size[0]*S;
+ const ctx=cv.getContext("2d");ctx.drawImage(await loadImg(inputUrl),0,0,cv.width,cv.height);if(vals)heat(ctx,vals,vw,vh,cv.width,cv.height,.8)}
+function panelCRNN(v){if(!v)return"";const em=v.emit;
+ const chips=em.map((e,i)=>`<div class="c2 ${vs.crnn===i?"on":""} ${e.sep?"empty":""}" data-i="${i}"><div class="t dev">${esc(e.ch)}</div><div class="s">${e.sep?"new row":Math.round(100*e.p)+"%"}</div></div>`).join("");
+ return `<div class="vpanel" id="vp_crnn"><h3>CRNN + CTC: how it sees the plate</h3>
+ <p class="vx">The plate is turned into grey 80×240 pixels (below, exactly what the network gets). A CNN turns that into ${v.steps} steps (${v.grid[0]} rows × ${v.grid[1]} columns), then an LSTM reads the steps in order like a sentence. For most steps it says "blank"; it writes a character only where it is sure (CTC). <b>It does not draw boxes.</b> Click a character to see where in the image it looked (red = most influence on that character; this is an approximate saliency map).</p>
+ <canvas id="cv_crnn" class="vcan"></canvas>
+ <div class="chips2" id="crnn_chips">${chips||"<i>nothing was written</i>"}</div>
+ <div class="rowlab">When it speaks: all ${v.steps} steps in order (${v.grid[1]} per line). Dark = it writes a character here, light = blank.</div>
+ <canvas id="cv_crnn_t" class="vcan" style="background:#fff;margin-top:4px"></canvas>
+ <div class="legend">The step order is a place in a sequence, not a place on the plate, so a character can be written at a step that is far from where it is drawn. That is why we show the saliency map, not the step position.</div></div>`}
+async function drawCRNN(v){if(!v)return;const e=v.emit[vs.crnn];await paint("cv_crnn",v.input,v.size,e&&e.sal,v.sal_size[1],v.sal_size[0]);
+ const t=$("cv_crnn_t");if(!t)return;const R=v.grid[0],Cn=v.grid[1],cs=10;t.width=Cn*cs;t.height=R*cs;const x=t.getContext("2d");
+ for(let i=0;i<v.speak.length;i++){const r=Math.floor(i/Cn),c=i%Cn;x.fillStyle=`rgba(36,87,214,${.08+.92*v.speak[i]})`;x.fillRect(c*cs,r*cs,cs-1,cs-1)}
+ v.emit.forEach((e,i)=>{x.strokeStyle=i===vs.crnn?"#b42318":"#1c2430";x.lineWidth=2;x.strokeRect(e.col*cs+1,e.row*cs+1,cs-3,cs-3)})}
+function panelCNN(v){if(!v)return"";const sl=v.slots;
+ const chips=sl.map((s,i)=>`<div class="c2 ${vs.cnn===i?"on":""} ${s.kind==="empty"?"empty":""}" data-i="${i}"><div class="s">slot ${s.i}</div><div class="t dev">${esc(s.ch)}</div><div class="s">${Math.round(100*s.p)}%</div><div class="bar"><i style="width:${Math.round(100*s.p)}%"></i></div></div>`).join("");
+ return `<div class="vpanel" id="vp_cnn"><h3>Whole-plate CNN: how it sees the plate</h3>
+ <p class="vx">The plate is turned into grey 80×240 pixels (below, exactly what the network gets). One CNN looks at it and ${sl.length} separate classifiers (slots) answer at the same time: "what is the 1st symbol, the 2nd, ..." (· = empty slot, ⏎ = start of the next row). Click a slot to see which parts of the plate pushed its answer (red = most influence, approximate).</p>
+ <canvas id="cv_cnn" class="vcan"></canvas><div class="chips2" id="cnn_chips">${chips}</div><div id="cnn_alt" class="legend"></div></div>`}
+async function drawCNN(v){if(!v)return;const s=v.slots[vs.cnn];await paint("cv_cnn",v.input,v.size,s.kind==="empty"?null:s.cam,v.cam_size[1],v.cam_size[0]);
+ $("cnn_alt").innerHTML=`Slot ${s.i} answered <b class="dev">${esc(s.ch)}</b> (${Math.round(100*s.p)}% sure).`+(s.alt.length?` Runners-up: `+s.alt.map(a=>`<span class="dev">${esc(a[0])}</span> ${Math.round(100*a[1])}%`).join(", ")+".":"")+(s.kind==="empty"?" (An empty slot looks at no character, so there is no heat map.)":"")}
+function panelClassic(m,v){if(!v)return"";const k=m.k;
+ const seen=k==="svm"?"what the SVM looks at (HOG: edge directions)":"what KNN keeps (100 numbers drawn back as a picture)";
+ const sub=k==="svm"?"Each box is turned into HOG features: the direction of the edges in small cells. The SVM settles it with duels: every class is compared with each of the other 33 classes, one pair at a time, and the class that wins the most duels is the answer. The number under the letter is how many of the 33 duels it won (33/33 = beat every other class; a low number means a close call).":
+  "Each box is made the same brightness, squeezed to 100 numbers (PCA), and compared with all stored training characters. It names the nearest one. The numbers are distances (lower = more alike).";
+ let html=`<div class="vpanel"><h3>${m.name}: how it sees the plate</h3><p class="vx">This is a single-character classifier. First the segmenter cuts the plate into boxes (green/blue below), then each box is classified on its own. ${sub}</p>`;
+ if(cur.seg)html+=`<img class="vcan" style="max-width:520px" src="${cur.seg.image}">`;
+ let row=-1;
+ v.chars.forEach(c=>{if(c.row!==row){if(row>=0)html+="</div>";row=c.row;html+=`<div class="rowlab">row ${row+1}</div><div class="cc">`}
+  html+=`<div class="one"><div><img src="${c.crop}" title="the box"><img src="${c.seen}" title="${seen}"></div><div class="cap">box → ${k==="svm"?"HOG":"PCA"}</div><div class="big dev">${esc(c.ch)}</div>
+   <div class="s">${c.alts.map((a,i)=>`<span class="dev">${esc(a[0])}</span> ${a[1]}`).join(" · ")}</div></div>`});
+ if(row>=0)html+="</div>";else html+="<i>no characters were found</i>";
+ return html+`<div class="legend">Left picture: the box the segmenter cut out. Right picture: ${seen}. Under the big letter: the top three choices with their ${k==="svm"?"duels won":"distances"}.</div></div>`}
+function showViz(keys){const el=$("viz");const ms=keys.filter(m=>cur.res[m.k]&&cur.res[m.k].viz);
+ if(!ms.length){el.hidden=true;return}el.hidden=false;
+ el.innerHTML=`<h2>4. How the chosen model${ms.length>1?"s":""} see${ms.length>1?"":"s"} the plate</h2>`+ms.map(m=>{const v=cur.res[m.k].viz;return m.k==="crnn"?panelCRNN(v):m.k==="cnn"?panelCNN(v):panelClassic(m,v)}).join("");
+ const c=cur.res.crnn&&cur.res.crnn.viz,n=cur.res.cnn&&cur.res.cnn.viz;
+ if(chosen.has("crnn")&&c){vs.crnn=Math.min(vs.crnn,Math.max(0,c.emit.length-1));drawCRNN(c);document.querySelectorAll("#crnn_chips .c2").forEach(d=>d.onclick=()=>{vs.crnn=+d.dataset.i;document.querySelectorAll("#crnn_chips .c2").forEach(x=>x.classList.toggle("on",x===d));drawCRNN(c)})}
+ if(chosen.has("cnn")&&n){drawCNN(n);document.querySelectorAll("#cnn_chips .c2").forEach(d=>d.onclick=()=>{vs.cnn=+d.dataset.i;document.querySelectorAll("#cnn_chips .c2").forEach(x=>x.classList.toggle("on",x===d));drawCNN(n)})}}
+if(location.protocol==="file:")document.getElementById("filewarn").hidden=false;else init();
+</script></body></html>

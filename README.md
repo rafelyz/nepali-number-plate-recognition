@@ -1,26 +1,79 @@
 # Nepali Number Plate Recognition (MLDS Final Project)
 
-Reads every Devanagari digit and letter from a Nepali vehicle number plate, e.g. `बा२च ४५६७`.
+Reads the text of a Nepali vehicle number plate from a cropped, front-on photo, e.g. `बा२च ४५६७`.
+Four models are compared, and a web page lets you try them side by side (see the last section).
+
+| # | Model | What it reads | Needs the segmenter |
+|---|---|---|---|
+| 1 | **KNN** (PCA + nearest neighbour) | one character at a time | yes |
+| 2 | **SVM** (HOG features) | one character at a time | yes |
+| 3 | **CRNN + CTC** (CNN + BiLSTM) | the whole plate | no |
+| 4 | **Whole-plate CNN** (10 slot heads) | the whole plate | no |
+
+KNN and SVM are single-character classifiers. They need the plate cut into characters first (`seg_v2.py`, segmenter v4, kept frozen), so one bad cut ruins the plate.
+They are very good at characters (97 to 98 % on the validation set) but score low on whole plates.
+CRNN and the whole-plate CNN look at the whole plate directly.
 
 ```
-plate image → grayscale → find characters → split into rows → crop each to 32×32
-            → character model predicts each crop → plate text
+KNN / SVM:  plate image → segmenter (boxes) → crop each character → classify each crop → join into text
+CRNN:       plate image → CNN → BiLSTM → CTC decoding → text
+CNN:        plate image → CNN → 10 slot classifiers → text
 ```
-
-Four character classifiers are compared: **KNN**, **SVM (HOG)**, **Random Forest (HOG)** and a **CNN**.
 
 ## Notebooks
 
-| Notebook | Contents | Status |
-|---|---|---|
-| `01_data_preparation.ipynb` | download, exploration, cleaning, 70 % train / 30 % validation split | done |
-| `02_knn.ipynb` | Model 1: K-Nearest Neighbours | done |
-| `03_svm.ipynb` | Model 2: SVM with HOG features | to do |
-| `04_random_forest.ipynb` | Model 3: Random Forest with HOG features | to do |
-| `05_cnn.ipynb` | Model 4: Convolutional Neural Network | to do |
-| `06_plate_reader.ipynb` | reads whole plates with every trained model and compares them | done (KNN) |
+| Notebook | Contents |
+|---|---|
+| `01_data_preparation.ipynb` | download, exploration, cleaning, 70 % train / 30 % validation split of the character dataset |
+| `02_knn.ipynb` | Model 1: KNN, with per-class precision / recall / F1, confusion matrix, robustness tests, real-plate test |
+| `03_svm.ipynb` | Model 2: SVM with HOG features, same evaluation |
+| `04_crnn_ctc.ipynb` | Model 3: CRNN + CTC, trained on synthetic plates and fine-tuned on real plates, same evaluation |
+| `05_cnn_plate.ipynb` | Model 4: whole-plate CNN with slot heads, same evaluation |
+| `06_plate_reader.ipynb` | older notebook: reads the 23 held-out real plates with the first KNN and SVM models (not updated for the final four models) |
 
-Shared code (preprocessing and plate reading) is in `plate_utils.py`.
+## Results
+
+**Single characters** (the 30 % validation split of the character dataset, 7,139 characters, 34 classes):
+
+| Model | Val accuracy | Val macro-F1 |
+|---|---|---|
+| KNN | 97.3 % | 0.975 |
+| SVM (HOG) | 98.3 % | 0.983 |
+
+**Whole plates**, tested on the **164 real plates** that were labelled by hand (5-fold cross-validation for the two models that are fine-tuned on real plates; the folds keep look-alike plates together and are the same for both):
+
+| Model | Whole plates read exactly right | 95 % interval | Character error rate | Character macro-F1 |
+|---|---|---|---|---|
+| CRNN + CTC | **143 / 164 = 87.2 %** | 81.2 to 91.5 % | 2.7 % | 0.985 |
+| Whole-plate CNN | 130 / 164 = 79.3 % | 72.4 to 84.8 % | 4.5 % | 0.960 |
+| SVM + segmenter | 31 / 164 = 18.9 % | | 58.6 % | 0.47 |
+| KNN + segmenter | 31 / 164 = 18.9 % | 13.6 to 25.6 % | 62.0 % | 0.44 |
+
+On 42,857 synthetic validation plates the CRNN and the CNN are tied (about 91 %).
+KNN and SVM were never trained on real plates. Segmentation is their weak point: the segmenter finds the right number of characters on only 75 of the 164 plates, and when it cuts the plate correctly they read about two thirds of the plates right (46 plates cut fully right, 31 of those read right).
+
+**Read these numbers with care.** There is no clean, untouched test set of real plates:
+the same 164 plates were used to design the plate generator, to fine-tune the models and to measure them (cross-validated), and 22 plates were removed earlier because the model failed on them.
+Run-to-run changes of about 3 to 4 plates are normal. The 87.2 % is a fair estimate for plates like these, not a guarantee for any plate.
+
+## Files
+
+| Where | What |
+|---|---|
+| `plate_utils.py`, `seg_v2.py` | shared helpers, the 34 classes, preprocessing, the character segmenter (v4) |
+| `crnn.py`, `crnn_data.py`, `train_crnn.py`, `finetune_crnn.py` | CRNN model, synthetic data, training, fine-tuning on real plates |
+| `cnn_plate.py`, `train_cnn_plate.py`, `finetune_cnn_plate.py` | whole-plate CNN: model, training, fine-tuning |
+| `plate_synth.py`, `make_val_large.py`, `make_train_extra.py`, `train_v4.py` | synthetic plates and characters, large synthetic validation set, KNN/SVM training data |
+| `finetune_classic.py` | experiment: fine-tuning KNN/SVM on real character crops (no gain) |
+| `plate_metrics.py`, `plate_real_eval.py`, `make_cv_report.py` | precision / recall / F1 and confusion matrices, real-plate evaluation, review page |
+| `app.py`, `webapp/`, `run_app.sh`, `run_app.bat`, `start_app.command` | the web page |
+| `models/` | final models (`crnn.pt`, `cnnplate_ft.pt`, `knn_plate.joblib`, `svm_plate.joblib`), the pre-trained starting points (`crnnv6.pt`, `cnnplate.pt`) and the models used by notebook 06 (`knn.joblib`, `svm.joblib`) |
+| `data/real_labeled*/` | the 164 labelled real plates (72 + 62 + 30), with `labels.csv` |
+| `data/plates_real/` | 23 other real plates, kept for the final evaluation only (never used for training or tuning) |
+| `reports/results/`, `reports/figures/` | result files (JSON) and figures made by the notebooks |
+| `archive/` | older versions, scripts and results kept for reference; nothing here is needed to run the project |
+
+Label format: rows of a plate are separated by one space, no spaces inside a row, the province line is left out. Letters outside the 34 classes are not allowed.
 
 ## Setup (Windows)
 
@@ -32,16 +85,15 @@ py -m venv .venv
 
 Open a notebook in VS Code and choose the kernel **Python (MLDS Final .venv)**.
 
-`data/processed/` (the cleaned 70/30 split) and `models/` are included, so notebooks 02 and later run straight away.
+`data/processed/` (the cleaned 70/30 split) and `models/` are included, so notebooks 02 to 05 run straight away.
 The raw images are not in the repo. Running notebook 01 downloads them automatically into `data/kaggle_cache/` (no Kaggle account needed).
 
 > **Note:** scikit-learn is pinned to 1.9.1 because Windows Smart App Control blocks a DLL in 1.10.0.
 
-## Results so far
+## Dataset
 
-| Model | Val accuracy | Val macro-F1 | Accuracy, characters shifted 2 px | Whole-plate accuracy (test plates) |
-|---|---|---|---|---|
-| KNN | 97.3 % | 0.975 | 72.2 % | 24.0 % |
+[Nepali Number Plate Characters Dataset](https://www.kaggle.com/datasets/inspiring-lab/nepali-number-plate-characters-dataset)
+by Inspiring Lab, licensed **CC BY-NC 4.0** (attribution, non-commercial use only).
 
 ## Real plate photos
 
@@ -52,9 +104,19 @@ filename,text
 plate_001.jpg,बा२च ४५६७
 ```
 
-Rows of the plate are separated by one space. Then run `06_plate_reader.ipynb`.
+## Try the models in a web page
 
-## Dataset
+```
+pip install -r requirements.txt
+python app.py          # then open http://127.0.0.1:8000
+```
 
-[Nepali Number Plate Characters Dataset](https://www.kaggle.com/datasets/inspiring-lab/nepali-number-plate-characters-dataset)
-by Inspiring Lab, licensed **CC BY-NC 4.0** (attribution, non-commercial use only).
+The page loads the four models (KNN, SVM, whole-plate CNN, CRNN + CTC), lets you drop in a cropped, front-on plate image or pick one of 24 example plates, and shows what each model reads.
+
+- **Choose models:** tick one model for a single-model view, or several to compare them side by side (agreement line, table of readings, errors and times; with a true text the wrong characters are marked red).
+- **How each model sees the plate:** KNN and SVM show the segmenter's boxes, each cut-out character, what the model looks at (PCA picture / HOG edges) and its top three choices. The whole-plate CNN shows its 10 slot answers with a heat map per slot. The CRNN shows the characters it wrote, a saliency map of where each one was decided (SmoothGrad, approximate) and the 300-step timeline. The CRNN and the CNN do not draw boxes.
+
+Everything runs on your own computer: nothing is uploaded or saved.
+
+Note for the report: the example plates come from the project's own real plates, and the CRNN and the whole-plate CNN were fine-tuned on those plates, so they read the examples almost perfectly.
+For a fair test use a plate image that is not in `data/real_labeled*`; the honest accuracy numbers are the cross-validated ones in notebooks 04 and 05 (CRNN 87.2 %, whole-plate CNN 79.3 %).

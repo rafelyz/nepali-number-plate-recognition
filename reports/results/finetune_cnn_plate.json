@@ -1,0 +1,16 @@
+{
+ "plates": 164,
+ "preregistered_steps": 1000,
+ "pretrained": 100,
+ "steps_250": 133,
+ "steps_500": 134,
+ "steps_1000": 130,
+ "digit_first_1000": [
+  26,
+  37
+ ],
+ "zone_letter_1000": [
+  104,
+  127
+ ]
+}

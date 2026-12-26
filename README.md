@@ -107,6 +107,21 @@ The raw images are not in the repo. Running notebook 01 downloads them automatic
 [Nepali Number Plate Characters Dataset](https://www.kaggle.com/datasets/inspiring-lab/nepali-number-plate-characters-dataset)
 by Inspiring Lab, licensed **CC BY-NC 4.0** (attribution, non-commercial use only).
 
+## Data sources and labels
+
+| Data | Where it comes from | Licence |
+|---|---|---|
+| Single characters (train / validation, 34 classes) | Kaggle: [inspiring-lab/nepali-number-plate-characters-dataset](https://www.kaggle.com/datasets/inspiring-lab/nepali-number-plate-characters-dataset) | CC BY-NC 4.0 |
+| 83 of the 164 real plates (`plate_*` 21 and `ishwor_*` 62) | cut out by us from the vehicle photos of Kaggle: [ishworsubedii/vehicle-number-plate-datasetnepal](https://www.kaggle.com/datasets/ishworsubedii/vehicle-number-plate-datasetnepal), using the plate boxes that dataset provides | not checked |
+| 81 of the 164 real plates (`nisha_*` and `nisha2_*`) | cut out by us from the vehicle photos of Kaggle: [nishapokharel/nepali-vehicles-number-plate-dataset](https://www.kaggle.com/datasets/nishapokharel/nepali-vehicles-number-plate-dataset), found with a plate detector that we trained on the boxes of the first dataset | not checked |
+| Synthetic plates | made by us (`plate_synth.py`) from the single characters above | |
+
+**The real plates were labelled by us.** Neither real-plate dataset contains the text of the plates (one has only boxes, the other only photos), so all 164 labels were written by hand for this project:
+a draft reading by an early version of our own CRNN was shown on a review page and every plate was checked and corrected by a person; plates that could not be read, or were mislabelled, were dropped (22 of them are kept in `data/plates_deleted/`).
+Because the drafts came from our own model, a plate the model already read correctly may have been confirmed as it was; this can make the model look slightly better than it is.
+
+The licences of the two real-plate datasets have **not been checked**. Check them before sharing the plate photos (they are in `data/real_labeled*`, `data/plates_real` and `data/plates_deleted`) outside the project, and credit the datasets.
+
 ## Real plate photos
 
 Put cropped plate photos in `data/plates_real/` with a `labels.csv`:
